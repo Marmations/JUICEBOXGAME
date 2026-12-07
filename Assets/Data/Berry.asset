@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26241bc2377ce8a49b85819b96489f7a, type: 3}
+  m_Name: Berry
+  m_EditorClassIdentifier: 
+  ID: 0
+  color: {r: 0.82745105, g: 0.10980393, b: 0.27058825, a: 1}
+  headSprite: {fileID: 21300000, guid: e9e2acaa3e8d1bc4b927b01ca43e7212, type: 3}
+  faceSprites:
+  - {fileID: -1906008210, guid: 72ce4b73f56ddc54f95cd2b5cb16a126, type: 3}
+  - {fileID: -1900742362, guid: 72ce4b73f56ddc54f95cd2b5cb16a126, type: 3}
+  handSprite: {fileID: 21300000, guid: 8e5f32567d0323d4bbc41727679af28d, type: 3}
+  stemSprite: {fileID: 21300000, guid: 3315ba94fe5f8404c975490f6b44e823, type: 3}
+  grabSFX:
+  - {fileID: 8300000, guid: 35766145bbd4cb848bea143047d79c58, type: 3}
+  - {fileID: 8300000, guid: 8382fd2dfe16e1b438ae1045bffd6c60, type: 3}
+  - {fileID: 8300000, guid: cdc973f9c39dc4f4fbc97fb0b1608c12, type: 3}
+  - {fileID: 8300000, guid: ec6d1ce7f3a80e94c9db66ef34e9806f, type: 3}
+  - {fileID: 8300000, guid: f82ad2be6f704544b81605aaa5ae0d63, type: 3}

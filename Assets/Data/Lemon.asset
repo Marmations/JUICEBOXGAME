@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26241bc2377ce8a49b85819b96489f7a, type: 3}
+  m_Name: Lemon
+  m_EditorClassIdentifier: 
+  ID: 2
+  color: {r: 1, g: 0.7019608, b: 0.14117648, a: 1}
+  headSprite: {fileID: 21300000, guid: 6e5d7a3040903e347b0a46bb861de8a9, type: 3}
+  faceSprites:
+  - {fileID: 936156595, guid: 108ff278f9006c44fae872976c6949e9, type: 3}
+  - {fileID: 1978925071, guid: 108ff278f9006c44fae872976c6949e9, type: 3}
+  handSprite: {fileID: 21300000, guid: cbf8bf91a1ffe84418b7f4a4ce3bf4ee, type: 3}
+  stemSprite: {fileID: 21300000, guid: f0ddc7f1f3ad8fa429d41a00501a5132, type: 3}
+  grabSFX:
+  - {fileID: 8300000, guid: 1c7626f8ea357d04685ce9569ce052dc, type: 3}
+  - {fileID: 8300000, guid: 551c44f17a716624481f28c6853b2dc9, type: 3}
+  - {fileID: 8300000, guid: 5f50298e126b0934e8e8cce73f80e349, type: 3}
+  - {fileID: 8300000, guid: 863362da5bbfd034b9f8f4a017a3213d, type: 3}
+  - {fileID: 8300000, guid: 8cbbf70c46dd2d14fbe316695b0a3654, type: 3}

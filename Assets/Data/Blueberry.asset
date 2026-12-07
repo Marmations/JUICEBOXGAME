@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26241bc2377ce8a49b85819b96489f7a, type: 3}
+  m_Name: Blueberry
+  m_EditorClassIdentifier: 
+  ID: 1
+  color: {r: 0.25882354, g: 0.23921569, b: 0.7529412, a: 1}
+  headSprite: {fileID: 21300000, guid: e9964ee33739ba6488032eeb8fb82793, type: 3}
+  faceSprites:
+  - {fileID: -1352572685, guid: 824284878f2e9e74a85f05bb99e0caca, type: 3}
+  - {fileID: -415727696, guid: 824284878f2e9e74a85f05bb99e0caca, type: 3}
+  handSprite: {fileID: 21300000, guid: d4e106f8caa68b547abc2f226d22e03f, type: 3}
+  stemSprite: {fileID: 21300000, guid: 6d646c32ef80490429f50b2d4dab94ad, type: 3}
+  grabSFX:
+  - {fileID: 8300000, guid: b58c58e60a1380e4c9d5ff332c1cce54, type: 3}
+  - {fileID: 8300000, guid: 6279662fd6419984a87c5ebf0728ade6, type: 3}
+  - {fileID: 8300000, guid: dc3b75673378e244eae2bfdc4bc6fe09, type: 3}
+  - {fileID: 8300000, guid: 86c6461d507c50f4886d0dd847f600e9, type: 3}
+  - {fileID: 8300000, guid: 4e67f3b98b623134db0c36b91a4048aa, type: 3}

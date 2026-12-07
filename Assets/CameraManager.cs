@@ -1,0 +1,41 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CameraManager : MonoBehaviour
+{
+    public static CameraManager instance { get; private set; }
+
+    public Camera cam => GetComponent<Camera>();
+    public float goal = 0;
+    public float shake = 0;
+    float vel;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        //DontDestroyOnLoad(gameObject);
+    }
+
+    void Update()
+    {
+        goal += Input.mouseScrollDelta.y;
+    }
+
+    void FixedUpdate()
+    {
+        shake = Mathf.Lerp(shake, 0, 3 * Time.deltaTime);
+        if (Mathf.Abs(shake) < .1f) shake = 0;
+        Vector3 vectorShake = new Vector3(Random.Range(shake, -shake), Random.Range(shake, -shake), Random.Range(shake, -shake));
+
+        goal = Mathf.Clamp(goal, -6, 0);
+        transform.position = Vector3.Lerp(transform.position, new Vector3(0, goal, -10), 5 * Time.deltaTime) + vectorShake;
+
+        cam.orthographicSize = 5 - (shake * 1.5f);  //annoying little camera zoom (for fun)
+    }
+}
