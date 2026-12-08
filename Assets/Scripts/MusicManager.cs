@@ -13,12 +13,14 @@ public class MusicManager : MonoBehaviour
 	public AudioMixerGroup sfxMixer;
 	public AudioMixerGroup uiMixer;
 	public AudioMixerGroup musicMixer;
+	public AudioMixerGroup voiceMixer;
 	public DefaultMixerTarget defaultMixer = DefaultMixerTarget.None;
 
 	public static readonly string mainVolumeParam = "Master";
 	public static readonly string sfxVolumeParam = "SFX";
 	public static readonly string uiVolumeParam = "UI";
 	public static readonly string musicVolumeParam = "Music";
+	public static readonly string voiceVolumeParam = "Voice";
 
 	[SerializeField] private AudioBank soundBank;
 	[SerializeField] private AudioBank musicBank;
@@ -177,6 +179,12 @@ public class MusicManager : MonoBehaviour
 	{
 		Instance.masterMixer.SetFloat(musicVolumeParam, ToDecibels(value));
 		SetPref(musicVolumeParam, value);
+	}
+
+	public static void SetVolumeVoice(float value)
+	{
+		Instance.masterMixer.SetFloat(voiceVolumeParam, ToDecibels(value));
+		SetPref(voiceVolumeParam, value);
 	}
 
 	public static float ToDecibels(float value)

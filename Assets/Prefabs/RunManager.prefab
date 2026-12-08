@@ -31,6 +31,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8239402473156566866}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &774719080156520006
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2127956331615514817}
+  - component: {fileID: 6044681869384282742}
+  m_Layer: 0
+  m_Name: Ceiling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2127956331615514817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774719080156520006}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8239402473156566866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &6044681869384282742
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774719080156520006}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0.17, y: 0.14999999, z: 0.16, w: 0.13}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.28, y: 1.28}
+    newSize: {x: 1.28, y: 1.28}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 20, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &3270559131009373630
 GameObject:
   m_ObjectHideFlags: 0
@@ -212,7 +289,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.5805998, y: -4.7022, z: 2}
-  m_LocalScale: {x: 16.855225, y: 16.801128, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8239402473156566866}
@@ -258,14 +335,14 @@ SpriteRenderer:
   m_SortingLayerID: 1128362493
   m_SortingLayer: -1
   m_SortingOrder: -69
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.21698111, g: 0.19958168, b: 0.19958168, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 74d71c98e482d9044bd35bbbe8ab5961, type: 3}
+  m_Color: {r: 0.1509434, g: 0.13599145, b: 0.13599145, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 2
+  m_Size: {x: 30, y: 30}
   m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
+  m_SpriteTileMode: 1
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
@@ -319,6 +396,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 198399b7452065d48a0f687cab1e3c5e, type: 2}
   - {fileID: 11400000, guid: 46665df89166b8a4a8414ac8f9f452f6, type: 2}
   pegPrefab: {fileID: 6274540040753996042, guid: 1612ef4820def904bbc7066bdde8f528, type: 3}
+  farticlePrefab: {fileID: 0}
 --- !u!1 &7723374906067133220
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,6 +433,7 @@ Transform:
   - {fileID: 7112632909247210395}
   - {fileID: 8263431046133350352}
   - {fileID: 2914385452706893370}
+  - {fileID: 2127956331615514817}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4165532664091488509
@@ -369,18 +448,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 651bead836cdfd84e81869242f2be8c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  state: 0
   FrootHolder: {fileID: 114709857830545545, guid: 17d3c6f54a103fe428dd87064b2d7cf9, type: 3}
   pool: {fileID: 2289423516117496518}
   stage: {fileID: 7112632909247210395}
   squarshTime: 0
   squarshMaxTime: 0
-  favor: 0
+  favorDrain: 1
+  quota: 
   squarshSFX:
   - {fileID: 8300000, guid: 2c2bd5878949d464cae82e6cffb79f46, type: 3}
   - {fileID: 8300000, guid: d958fd363b3256e4d96662987a23f25e, type: 3}
   - {fileID: 8300000, guid: c64011cd23da3e6468ad2e9e55a80955, type: 3}
   - {fileID: 8300000, guid: ea9a437d9bef6b54eb8a24efac9481c4, type: 3}
   preSquarshSFX: {fileID: 8300000, guid: 0b830fda8bf997a48aaea77e1d6a9aa0, type: 3}
+  quotaComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  scoreUpdated:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!82 &4864459971735466980
 AudioSource:
   m_ObjectHideFlags: 0

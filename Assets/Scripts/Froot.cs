@@ -17,11 +17,10 @@ public class Froot : MonoBehaviour
     public AudioClip doinkSFX, boxedSFX, spoilSFX;
     Sprite[] myFaces; //I definitely could've just had one sprite for all the faces and just use a shader to cycle thru them, but I'm on a fuckin' time constraint here man
 
-    Vector3 daVel = Vector3.one;
-
     float wobbleBaby;
+    List<Material> myParts = new List<Material>();
 
-    bool beingHeld;
+    private Coroutine flashCoroutine;
 
     public bool isVisible() { return visuals.gameObject.activeSelf; }
 
@@ -55,6 +54,15 @@ public class Froot : MonoBehaviour
         gameObject.layer = 0;
         gameObject.SetActive(true);
         transform.eulerAngles = new Vector3(0, 0, 0);
+
+        if (myParts.Count == 0)
+        {
+            myParts.Add(head.material);
+            myParts.Add(hand1.material);
+            myParts.Add(hand2.material);
+            myParts.Add(face.material);
+        }
+        Flash(0);
     }
 
     public void SetFace(int whichOneDude)
@@ -81,16 +89,6 @@ public class Froot : MonoBehaviour
         head.transform.localScale = Vector3.Lerp(head.transform.localScale + wobbleHead, Vector3.one, 4 * Time.deltaTime);
         face.transform.localPosition = new Vector3(Mathf.Sin(wobbleBaby * 1.2f) * .015f, Mathf.Sin(wobbleBaby) * .015f, 0);
 
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
-        RaycastHit2D hit = Physics2D.Raycast(playa, -Vector2.up, .1f, LayerMask.GetMask("Default"));
-
-        if (hit) 
-        { 
-            if (hit.collider == col && Input.GetMouseButton(0)) //SO thankful I don't have to use Unity's newer input system despite it being far superior
-            {
-                //Pluck();
-            }
-        }
         if (transform.position.y <= -11 && rb.simulated) { Spoil(); }
     }
 
@@ -111,6 +109,7 @@ public class Froot : MonoBehaviour
     public void Bounce()
     {
         head.transform.localScale = new Vector3(1.25f, 1.25f, 1.25f);
+        Flash(.2f);
     }
 
     public void Boxed()
@@ -190,7 +189,6 @@ public class Froot : MonoBehaviour
     {
         Pluck();
 
-        beingHeld = true;
         Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
 
         Vector2 direction = playa - rb.position;
@@ -201,8 +199,34 @@ public class Froot : MonoBehaviour
 
     void OnMouseUp()
     {
-        beingHeld = false;
         Boink();
         Bounce();
+    }
+
+    void Flash(float dur)
+    {
+        flashCoroutine = StartCoroutine(FlashC(dur));
+    }
+
+    IEnumerator FlashC(float dur)
+    {
+        float elapzed = 0;
+
+        while (elapzed < dur)
+        {
+            elapzed += Time.deltaTime;
+            float inf = Mathf.Lerp(1, 0, elapzed / dur);
+
+            foreach (Material matty in myParts)
+            {
+                matty.SetFloat("_FlashStrength", inf);
+            }
+            yield return null;
+        }
+
+        foreach (Material matty in myParts)
+        {
+            matty.SetFloat("_FlashStrength", 0);
+        }
     }
 }
