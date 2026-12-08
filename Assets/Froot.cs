@@ -21,6 +21,8 @@ public class Froot : MonoBehaviour
 
     float wobbleBaby;
 
+    bool beingHeld;
+
     public bool isVisible() { return visuals.gameObject.activeSelf; }
 
     public void Init(FrootData ourEntireIdentity)
@@ -68,6 +70,7 @@ public class Froot : MonoBehaviour
         source.PlayOneShot(grabSFX[Random.Range(0, grabSFX.Length)]);
 
         SetFace(1);
+        trail.enabled = true;
     }
 
     void FixedUpdate()
@@ -78,15 +81,23 @@ public class Froot : MonoBehaviour
         head.transform.localScale = Vector3.Lerp(head.transform.localScale + wobbleHead, Vector3.one, 4 * Time.deltaTime);
         face.transform.localPosition = new Vector3(Mathf.Sin(wobbleBaby * 1.2f) * .015f, Mathf.Sin(wobbleBaby) * .015f, 0);
 
-        if (transform.position.y <= -11 && rb.simulated)
-        {
-            Spoil();
+        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        RaycastHit2D hit = Physics2D.Raycast(playa, -Vector2.up, .1f, LayerMask.GetMask("Default"));
+
+        if (hit) 
+        { 
+            if (hit.collider == col && Input.GetMouseButton(0)) //SO thankful I don't have to use Unity's newer input system despite it being far superior
+            {
+                //Pluck();
+            }
         }
+        if (transform.position.y <= -11 && rb.simulated) { Spoil(); }
     }
 
     void Spoil()
     {
-        GameManager.instance.favor -= 2;
+        RunManager.instance.favor -= 1.5f;
+        //RunManager.instance.score -= 5;
 
         visuals.gameObject.SetActive(false);
         rb.simulated = false;
@@ -144,11 +155,11 @@ public class Froot : MonoBehaviour
         transform.position += new Vector3(0, 999, 0); //lazy much?
         yield return new WaitForSeconds(wait);
 
-        GameManager.instance.pool.returnFroot(gameObject);
+        RunManager.instance.pool.returnFroot(gameObject);
         yield break;
     }
 
-    void OnMouseDown()
+    void Pluck()
     {
         if (transform.parent)
         {
@@ -173,5 +184,25 @@ public class Froot : MonoBehaviour
             source.pitch = Random.Range(.95f, 1.05f);
             source.PlayOneShot(doinkSFX);
         }
+    }
+
+    void OnMouseDrag()
+    {
+        Pluck();
+
+        beingHeld = true;
+        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+
+        Vector2 direction = playa - rb.position;
+        Vector2 force = direction * 45;
+        force -= rb.velocity * 5;
+        rb.AddForce(force);
+    }
+
+    void OnMouseUp()
+    {
+        beingHeld = false;
+        Boink();
+        Bounce();
     }
 }

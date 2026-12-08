@@ -14,6 +14,7 @@ public class FrootPool : MonoBehaviour
     public GameObject farticlePrefab;
     private Queue<GameObject> farticlePool = new Queue<GameObject>();        //yeaaaah no thanks
 
+    public int whichFroot() { return (RunManager.instance.level() >= 2) ? Random.Range(0, flavors.Length) : Random.Range(0, 2); } // reaching lemon level = more pain and torture}
     public GameObject getFroot(Transform parent = null)
     {
         if (pool.Count > 0)
@@ -22,14 +23,14 @@ public class FrootPool : MonoBehaviour
             obj.transform.SetParent(parent);
 
             Froot frufru = obj.GetComponent<Froot>();
-            frufru.Init(flavors[Random.Range(0, flavors.Length)]);
+            frufru.Init(flavors[whichFroot()]);
             return obj; //yoink!!!
         }
 
         GameObject newObj = Instantiate(frootPrefab, parent); //okay we didn't really have enough so we birthed another one
 
         Froot frufru2 = newObj.GetComponent<Froot>();
-        frufru2.Init(flavors[Random.Range(0, flavors.Length)]);
+        frufru2.Init(flavors[whichFroot()]);
 
         return newObj;
     }
@@ -47,11 +48,19 @@ public class FrootPool : MonoBehaviour
             GameObject obj = pegPool.Dequeue();
             obj.transform.SetParent(parent);
             obj.transform.eulerAngles = new Vector3(0, 0, 0);
+
+            Peg pegy = obj.GetComponent<Peg>();
+            //pegy.Init();
+
             obj.SetActive(true);
             return obj;
         }
 
         GameObject newObj = Instantiate(pegPrefab, parent);
+
+        Peg pegy2 = newObj.GetComponent<Peg>();
+        //pegy2.Init();
+
         newObj.SetActive(true);
         return newObj;
     }

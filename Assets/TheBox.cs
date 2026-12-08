@@ -7,8 +7,16 @@ public class TheBox : MonoBehaviour
     public static TheBox instance { get; private set; }
 
     public Rigidbody2D rb => GetComponent<Rigidbody2D>();
+    public int yOffset; 
+    public int headTilt = 8; 
 
     public List<Froot> batch = new List<Froot>();
+    public List<int> batchInt()
+    {
+        List<int> recordedBatch = new List<int>();
+        foreach (Froot fruity in batch) { recordedBatch.Add(fruity.data.ID); }     // converts all that nonsense into integers
+        return recordedBatch;
+    }
 
     private void Awake()
     {
@@ -21,7 +29,24 @@ public class TheBox : MonoBehaviour
         //DontDestroyOnLoad(gameObject);
     }
 
-    void OnMouseDrag()
+    void Update()
+    {
+        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+
+        //float dist = Vector3.Distance(transform.position, playa)
+        Vector2 direction = playa - rb.position;
+        Vector2 force = direction * 45;
+        force -= rb.velocity * 5;
+        force.y = 0;
+        rb.AddForce(force);
+
+        transform.position = new Vector3(transform.position.x, yOffset + (Mathf.Sin(transform.position.x * 3) / 21), transform.position.z);
+
+        float tiltyHead = -direction.x * headTilt;
+        transform.eulerAngles = new Vector3(0, 0, tiltyHead);
+    }
+
+    void OnMouseDragg()
     {
         Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
 
@@ -49,14 +74,9 @@ public class TheBox : MonoBehaviour
             col.gameObject.layer = LayerMask.NameToLayer("Boxed");
             frufru.Boxed();
             batch.Add(frufru);
-        }
-    }
 
-    public void AddToBatch(Froot frufru)
-    {
-        frufru.gameObject.layer = LayerMask.NameToLayer("Boxed");
-        frufru.Boxed();
-        batch.Add(frufru);
+            PlayerHUD.instance.PopulateQuotaList();
+        }
     }
 
     void OnTriggerExit2D(Collider2D col)
@@ -70,6 +90,8 @@ public class TheBox : MonoBehaviour
             col.gameObject.layer = 0;
             frufru.SetFace(1);
             batch.Remove(frufru);
+
+            PlayerHUD.instance.PopulateQuotaList();
         }
     }
 }

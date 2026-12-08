@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1021466161803870295}
   - component: {fileID: 2781023294537730843}
   - component: {fileID: 5086640364533146763}
+  - component: {fileID: 8419078168683016391}
   m_Layer: 0
   m_Name: Peg
   m_TagString: Peg
@@ -74,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 8e5f32567d0323d4bbc41727679af28d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0ea3507d826e1c744b240d2a0ab2d523, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -120,3 +121,19 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.15
+--- !u!114 &8419078168683016391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6274540040753996042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb68e69730e07a4b997ade1636b3242, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prog: 0
+  scrollSpeed: 0.4
+  on: {r: 1, g: 1, b: 1, a: 1}
+  off: {r: 0, g: 0, b: 0, a: 0.5019608}

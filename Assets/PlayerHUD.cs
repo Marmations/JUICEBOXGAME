@@ -8,10 +8,16 @@ public class PlayerHUD : MonoBehaviour
 {
     public static PlayerHUD instance { get; private set; }
 
-    public TMP_Text squarshCountdown;
+    public TMP_Text squarshCountdown, scoreText, scoreChange;
     public Image squarshBar, favorBar;
     public GameObject quotaFroot;
     public Transform quotaFrootList;
+    public RectTransform scoreChangeTransform;
+    public Color favorColor, squarshColor, squarshConfirmColor;
+
+    float lerpScore = 0;
+
+    private AnimationCurve outCurve;
 
     private void Awake()
     {
@@ -23,30 +29,77 @@ public class PlayerHUD : MonoBehaviour
         instance = this;
         //DontDestroyOnLoad(gameObject);
 
-        for (int i = 0; i < GameManager.instance.pool.flavors.Length; i++)
+        scoreChangeTransform = scoreChange.GetComponent<RectTransform>();
+
+        for (int i = 0; i < RunManager.instance.pool.flavors.Length; i++)
         {
             GameObject newFroot = Instantiate(quotaFroot, quotaFrootList);
-            newFroot.GetComponent<Image>().sprite = GameManager.instance.pool.flavors[i].headSprite;
+            newFroot.GetComponent<Image>().sprite = RunManager.instance.pool.flavors[i].headSprite;
         }
+
+        RunManager.instance.scoreUpdated.AddListener((brah) => 
+        {
+            squarshBar.color = Color.white;
+
+            if (brah > 0) { scoreChange.color = Color.green; scoreChange.text = "+" + brah.ToString(); }
+            else { scoreChange.color = Color.red; scoreChange.text = brah.ToString(); }
+
+            scoreChangeTransform.anchoredPosition = new Vector3(3.7f, -5.5f, 0);
+            scoreChange.GetComponent<CanvasGroup>().alpha = 1;
+            StartCoroutine(FadeText(true, scoreChange.GetComponent<CanvasGroup>(), 1f));
+        });
+
+        RunManager.instance.quotaComplete.AddListener(() =>
+        {
+            favorBar.color = Color.white;
+        });
     }
 
     void Update()
     {
-        squarshCountdown.text = GameManager.instance.squarshTime.ToString("0.0");
-        squarshBar.fillAmount = GameManager.instance.squarshRatio();
+        squarshCountdown.text = RunManager.instance.squarshTime.ToString("0.0");
+        squarshBar.fillAmount = RunManager.instance.squarshRatio();
 
-        favorBar.fillAmount = Mathf.Lerp(favorBar.fillAmount, GameManager.instance.favor / 100, Time.deltaTime * 3);
+        float lerpSpeed = 5;
+
+        favorBar.fillAmount = Mathf.Lerp(favorBar.fillAmount, RunManager.instance.favor / 100, Time.deltaTime * lerpSpeed);
+        lerpScore = Mathf.Lerp(lerpScore, RunManager.instance.score, Time.deltaTime * lerpSpeed);
+        scoreText.text = Mathf.RoundToInt(lerpScore).ToString();
+
+        favorBar.color = Color.Lerp(favorBar.color, favorColor, Time.deltaTime * lerpSpeed);
+        squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
+        scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
     }
 
-    public void PopulateQuotaList(List<int> quota)
+    public void PopulateQuotaList()
     {
-        for (int i = 0; i < GameManager.instance.pool.flavors.Length; i++)
+        List<int> quota = RunManager.instance.quota;
+
+        for (int i = 0; i < RunManager.instance.pool.flavors.Length; i++)
         {
             List<int> friends = quota.FindAll(q => q == i);  //find all the items in this here quota list that equal i... idk this is the first time I've used this fuckin method lmao
+            List<int> ourFriends = TheBox.instance.batchInt().FindAll(q => q == i);
+
+            int howManyLeft = Mathf.Clamp(friends.Count - ourFriends.Count, 0, 69);
 
             quotaFrootList.GetChild(i).gameObject.SetActive(quota.Contains(i));
-            quotaFrootList.GetChild(i).GetChild(0).GetComponent<TMP_Text>().text = $"x{friends.Count}";
-            quotaFrootList.GetChild(i).GetChild(0).GetComponent<TMP_Text>().color = (friends.Count == 0) ? Color.green : Color.white;
+            quotaFrootList.GetChild(i).GetChild(1).GetComponent<TMP_Text>().text = $"x{howManyLeft}";
         }
+    }
+
+    IEnumerator FadeText(bool away, CanvasGroup victim, float delay = 0)
+    {
+        yield return new WaitForSeconds(delay);
+
+        float el = 0;
+
+        while (el < 1)
+        {
+            el += Time.deltaTime;
+            victim.alpha = Mathf.Lerp(1, 0, el);
+            yield return null; //i got no clue what this shit does but I think its like a delay of sorts???? for like every frame????? game dev theory
+        }
+
+        yield break;
     }
 }

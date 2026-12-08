@@ -101,6 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9944571efda74984bac5227ee142df2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  yOffset: -10
   batch: []
 --- !u!61 &8227239638297173816
 BoxCollider2D:

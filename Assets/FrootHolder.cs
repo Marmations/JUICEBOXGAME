@@ -18,15 +18,15 @@ public class FrootHolder : MonoBehaviour
     {
         if (transform.childCount == 0)
         {
-            GameObject baby = GameManager.instance.pool.getFroot(transform);
+            GameObject baby = RunManager.instance.pool.getFroot(transform);
             baby.GetComponent<Froot>().col.isTrigger = true;
             baby.GetComponent<Froot>().rb.gravityScale = 0;
             baby.GetComponent<Froot>().SetFace(0);
         }
         else
         {
-            FrootData[] flavors = GameManager.instance.pool.flavors;
-            transform.GetChild(0).GetComponent<Froot>().Init(flavors[Random.Range(0, flavors.Length)]);
+            FrootPool pool = RunManager.instance.pool;
+            transform.GetChild(0).GetComponent<Froot>().Init(pool.flavors[Random.Range(0, pool.whichFroot())]);
             transform.GetChild(0).GetComponent<Froot>().SetFace(0);
         }
     }
