@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 40a84fa6bfcdbf44d917154fb43a302e
+guid: 76520c25410d67e45a40d716e6f5a279
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - JuiceBoxFont
+  - JuiceHeadFontSmall
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

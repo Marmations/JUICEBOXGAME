@@ -31,11 +31,13 @@ public class CameraManager : MonoBehaviour
     {
         shake = Mathf.Lerp(shake, 0, 3 * Time.deltaTime);
         if (Mathf.Abs(shake) < .1f) shake = 0;
+        shake *= PlayerPrefs.GetInt("ScreenShake", 1);
+
         Vector3 vectorShake = new Vector3(Random.Range(shake, -shake), Random.Range(shake, -shake), Random.Range(shake, -shake));
 
         goal = Mathf.Clamp(goal, -6, 1);
         transform.position = Vector3.Lerp(transform.position, new Vector3(0, goal, -10), 5 * Time.deltaTime) + vectorShake;
 
-        //cam.orthographicSize = 5 - (shake * 1.5f);  //annoying little camera zoom (for fun)
+        //cam.orthographicSize = 5 - (shake * 1.5f);  //annoying little camera zoom 
     }
 }

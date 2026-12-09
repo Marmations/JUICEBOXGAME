@@ -105,12 +105,12 @@ public class MusicManager : MonoBehaviour
 
 	public static void Play(string clip, MixerTarget mixerTarget, Vector3? position = null)
 	{
-		Play(clip, Instance.GetMixerGroup(mixerTarget), position);
+		if (Instance != null) Play(clip, Instance.GetMixerGroup(mixerTarget), position);
 	}
 
 	public static void Play(string clip, string mixerTarget, Vector3? position = null)
 	{
-		Play(clip, Instance.GetMixerGroup(mixerTarget), position);
+		if (Instance != null) Play(clip, Instance.GetMixerGroup(mixerTarget), position);
 	}
 
 	public static void Play(string clip, Vector3? position = null)

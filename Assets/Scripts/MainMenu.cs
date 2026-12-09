@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-
+using System.Collections;
 public class MainMenu : MonoBehaviour
 {
     public Gradient menuColors; //gaaaay
@@ -14,18 +14,21 @@ public class MainMenu : MonoBehaviour
     public TMP_Text splashText;
     public string[] randomBullshitGo;
 
-    public CanvasGroup mainGroup, runGroup, creditsGroup;
+    public CanvasGroup mainGroup, runGroup, creditsGroup, introGroup;
 
     float creditsProg;
     bool rollCredits;   //fuck yeah, no coroutine
 
     void Start()
     {
-        GameManager.instance.ToggleGroup(mainGroup, true);
+        GameManager.instance.ToggleGroup(mainGroup, false);
         GameManager.instance.ToggleGroup(runGroup, false);
         GameManager.instance.ToggleGroup(creditsGroup, false);
+        GameManager.instance.ToggleGroup(introGroup, true);
 
         splashText.text = randomBullshitGo[Random.Range(0, randomBullshitGo.Length)];
+
+        StartCoroutine(IntroWarning());
     }
 
     void FixedUpdate()
@@ -61,10 +64,7 @@ public class MainMenu : MonoBehaviour
     public void ToggleSettings(bool on) { GameManager.instance.ToggleSettings(on); }
     public void Exit() 
     {
-        float wait = 0;
-        GameManager.instance.transition.SetBool("Loading", true);
-        while (wait < 1f) { wait += Time.deltaTime; }
-        Application.Quit();
+        StartCoroutine(SongAndDance());
     }
     public void Credits() 
     {
@@ -82,5 +82,56 @@ public class MainMenu : MonoBehaviour
         GameManager.instance.ToggleGroup(creditsGroup, false);
 
         rollCredits = false;
+    }
+
+    IEnumerator SongAndDance()
+    {
+        float wait = 0;
+        GameManager.instance.transition.Play("Goodbye");
+        while (wait < 1f) { wait += Time.deltaTime; yield return null; }
+        Application.Quit();
+    }
+
+    IEnumerator IntroWarning()
+    {
+        bool skipped = false;
+
+        float elap = 0;
+        float durayray = .5f;
+        while (elap < durayray && !skipped)
+        {
+            elap += Time.deltaTime;
+            introGroup.transform.GetChild(0).GetComponent<CanvasGroup>().alpha = Mathf.Lerp(0, 1, elap / durayray);
+
+            if (Input.GetMouseButton(0))
+            {
+                skipped = true;
+            }
+        }
+
+        yield return new WaitUntil(() => (Input.GetMouseButton(0) || skipped));
+
+        elap = 0;
+        durayray = .3f;
+        while (elap < durayray)
+        {
+            elap += Time.deltaTime;
+            introGroup.alpha = Mathf.Lerp(1, 0, elap / durayray);
+            yield return null;
+        }
+
+        GameManager.instance.ToggleGroup(introGroup, false);
+
+        mainGroup.interactable = true;
+        mainGroup.blocksRaycasts = true;
+        elap = 0;
+        durayray = .3f;
+        while (elap < durayray)
+        {
+            elap += Time.deltaTime;
+            mainGroup.alpha = Mathf.Lerp(0, 1, elap / durayray);
+            yield return null;
+        }
+        mainGroup.alpha = 1;
     }
 }

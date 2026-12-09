@@ -5,9 +5,11 @@ public class ScrollingImage : MonoBehaviour
 {
     private RawImage image => GetComponent<RawImage>();
     public float x, y;
+    bool moveWhenFrozen;
 
     void Update()
     {
-        image.uvRect = new Rect(image.uvRect.position + new Vector2(x, y) * Time.deltaTime, image.uvRect.size);
+        if (moveWhenFrozen) image.uvRect = new Rect(image.uvRect.position + new Vector2(x, y) * Time.unscaledDeltaTime, image.uvRect.size);
+        else image.uvRect = new Rect(image.uvRect.position + new Vector2(x, y) * Time.deltaTime, image.uvRect.size);
     }
 }
