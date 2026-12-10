@@ -17,9 +17,11 @@ public class PlayerHUD : MonoBehaviour
 
     float lerpScore = 0;
 
-    private AnimationCurve outCurve;
+    public AnimationCurve outCurve;
 
-    private void Awake()
+    public CanvasGroup pauseMenu;
+
+    private void Start()
     {
         if (instance != null && instance != this)
         {
@@ -35,6 +37,7 @@ public class PlayerHUD : MonoBehaviour
         {
             GameObject newFroot = Instantiate(quotaFroot, quotaFrootList);
             newFroot.GetComponent<Image>().sprite = RunManager.instance.pool.flavors[i].headSprite;
+            newFroot.SetActive(false);
         }
 
         RunManager.instance.scoreUpdated.AddListener((brah) => 
@@ -66,9 +69,12 @@ public class PlayerHUD : MonoBehaviour
         lerpScore = Mathf.Lerp(lerpScore, RunManager.instance.score, Time.deltaTime * lerpSpeed);
         scoreText.text = Mathf.RoundToInt(lerpScore).ToString();
 
-        favorBar.color = Color.Lerp(favorBar.color, favorColor, Time.deltaTime * lerpSpeed);
-        squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
-        scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
+        if (RunManager.instance?.state == RunManager.GameState.PLAYING)
+        {
+            favorBar.color = Color.Lerp(favorBar.color, favorColor, Time.deltaTime * lerpSpeed);
+            squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
+            scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
+        }
     }
 
     public void PopulateQuotaList()
@@ -102,4 +108,26 @@ public class PlayerHUD : MonoBehaviour
 
         yield break;
     }
+
+    public void Pause(bool on)
+    {
+        AudioSource PauseTheme = pauseMenu.GetComponent<AudioSource>();
+
+        if (Time.timeScale == 0 && on) { return; } //don't even try pausing smartass
+        GameManager.instance.ToggleGroup(pauseMenu, on);
+        if (on)
+        {
+            MusicManager.PauseMusic();
+            PauseTheme.Play();
+            Time.timeScale = 0;
+        }
+        else
+        {
+            MusicManager.UnpauseMusic();
+            PauseTheme.Stop();
+            Time.timeScale = 1;
+        }
+    }
+    public void OpenSettings(bool on) { GameManager.instance.ToggleSettings(on); }
+    public void GoBackPleeeeeease() { GameManager.instance.SceneSwitch("MainMenu"); }
 }

@@ -25,6 +25,9 @@ public class MusicManager : MonoBehaviour
 	[SerializeField] private AudioBank soundBank;
 	[SerializeField] private AudioBank musicBank;
 
+	AudioLowPassFilter muffle => GetComponent<AudioLowPassFilter>();
+	public void SetMuffle(int wha) { muffle.cutoffFrequency = wha; }
+
 	// Singleton
 
 	public static MusicManager Instance { get; private set; }
@@ -34,7 +37,7 @@ public class MusicManager : MonoBehaviour
 		if (Instance == null)
 		{
 			Instance = this;
-			DontDestroyOnLoad(gameObject);
+			//DontDestroyOnLoad(gameObject);
 			InitBanks();
 			musicSource.outputAudioMixerGroup = musicMixer;
 		}
@@ -48,8 +51,6 @@ public class MusicManager : MonoBehaviour
 	{
 		InitMixer();
 		masterMixer.updateMode = AudioMixerUpdateMode.UnscaledTime;
-
-		PlayMusic("Title");
 	}
 
 	// Update

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26241bc2377ce8a49b85819b96489f7a, type: 3}
+  m_Name: Bombegranate
+  m_EditorClassIdentifier: 
+  ID: 5
+  color: {r: 0.9490196, g: 0.30588236, b: 0.11764706, a: 1}
+  headSprite: {fileID: 21300000, guid: af5f0f4af4e8e5742a9979205622c608, type: 3}
+  faceSprites:
+  - {fileID: 1602692991, guid: c0981b6c5e032e94a832764f65a6d524, type: 3}
+  - {fileID: 1096461378, guid: c0981b6c5e032e94a832764f65a6d524, type: 3}
+  handSprite: {fileID: 21300000, guid: 56770f4fe5db8cf4f8f282e3a62f520a, type: 3}
+  stemSprite: {fileID: 21300000, guid: 6b0c80d052db630429c4b91c0d1ccc10, type: 3}
+  grabSFX:
+  - {fileID: 8300000, guid: f85111192a82be348a3c83e7658d8d8b, type: 3}
+  - {fileID: 8300000, guid: 88631dbbd91212048adb061575651a4d, type: 3}
+  - {fileID: 8300000, guid: 79fae0c5b790fa14d939d7480263b3b3, type: 3}

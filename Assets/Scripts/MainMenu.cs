@@ -21,14 +21,17 @@ public class MainMenu : MonoBehaviour
 
     void Start()
     {
-        GameManager.instance.ToggleGroup(mainGroup, false);
+        Time.timeScale = 1;
+
+        GameManager.instance.ToggleGroup(mainGroup, GameManager.instance.warningShown);
         GameManager.instance.ToggleGroup(runGroup, false);
         GameManager.instance.ToggleGroup(creditsGroup, false);
-        GameManager.instance.ToggleGroup(introGroup, true);
+        GameManager.instance.ToggleGroup(introGroup, !GameManager.instance.warningShown);
 
         splashText.text = randomBullshitGo[Random.Range(0, randomBullshitGo.Length)];
 
-        StartCoroutine(IntroWarning());
+        if (!GameManager.instance.warningShown) { StartCoroutine(IntroWarning()); }
+        MusicManager.PlayMusic("Title");
     }
 
     void FixedUpdate()
@@ -61,6 +64,10 @@ public class MainMenu : MonoBehaviour
 
         //slide juice down!
     }
+    public void StartRun()
+    {
+        GameManager.instance.SceneSwitch("Game");
+    }
     public void ToggleSettings(bool on) { GameManager.instance.ToggleSettings(on); }
     public void Exit() 
     {
@@ -88,16 +95,23 @@ public class MainMenu : MonoBehaviour
     {
         float wait = 0;
         GameManager.instance.transition.Play("Goodbye");
-        while (wait < 1f) { wait += Time.deltaTime; yield return null; }
+        while (wait < 1f) 
+        {
+            wait += Time.deltaTime;
+            MusicManager.Instance.SetMuffle(Mathf.RoundToInt(Mathf.Lerp(22000, 0, wait)));
+
+            yield return null;
+        }
         Application.Quit();
     }
 
     IEnumerator IntroWarning()
     {
         bool skipped = false;
+        GameManager.instance.warningShown = true;
 
         float elap = 0;
-        float durayray = .5f;
+        float durayray = .7f;
         while (elap < durayray && !skipped)
         {
             elap += Time.deltaTime;
@@ -107,6 +121,7 @@ public class MainMenu : MonoBehaviour
             {
                 skipped = true;
             }
+            yield return null;
         }
 
         yield return new WaitUntil(() => (Input.GetMouseButton(0) || skipped));

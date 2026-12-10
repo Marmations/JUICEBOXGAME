@@ -355,6 +355,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &536350443694447503
 GameObject:
   m_ObjectHideFlags: 0
@@ -1004,6 +1005,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &1497800214002587133
 GameObject:
   m_ObjectHideFlags: 0
@@ -2428,6 +2430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &3938581433118346072
 GameObject:
   m_ObjectHideFlags: 0
@@ -3479,6 +3482,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &5820960684319707056
 GameObject:
   m_ObjectHideFlags: 0
@@ -3728,6 +3732,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &5989881974520456566
 GameObject:
   m_ObjectHideFlags: 0
@@ -4766,6 +4771,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1 &8059628685085371077
 GameObject:
   m_ObjectHideFlags: 0
@@ -4984,6 +4990,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0.5
   y: 0.2
+  moveWhenFrozen: 1
 --- !u!114 &6970871159585705081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5756,6 +5763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   x: 0
   y: -0.2
+  moveWhenFrozen: 0
 --- !u!1001 &3850237879911714643
 PrefabInstance:
   m_ObjectHideFlags: 0

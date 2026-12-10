@@ -101,10 +101,10 @@ public class SettingsMenu : MonoBehaviour
 
         if (volume == 0 || volume == 1) { return; }
         RectTransform trans = Juicehead.GetComponent<RectTransform>();
-        trans.anchoredPosition = new Vector3(Random.Range(-95, -97), Random.Range(6, 8), 0);
+        trans.anchoredPosition = new Vector3(Random.Range(-94, -98), Random.Range(7, 7), 0);
     }
 
-    void FixedUpdate()
+    void Update()
     {
         RectTransform trans = Juicehead.GetComponent<RectTransform>();
         trans.anchoredPosition = Vector3.Lerp(trans.anchoredPosition, new Vector3(-96.3f, 7, 0), 5 * Time.unscaledDeltaTime);

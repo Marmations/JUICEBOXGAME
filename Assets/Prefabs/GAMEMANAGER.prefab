@@ -230,7 +230,7 @@ Animator:
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 59a4fc50134e657499656866667a99c6, type: 2}
   m_CullingMode: 0
-  m_UpdateMode: 0
+  m_UpdateMode: 2
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
@@ -298,9 +298,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   settingsMenu: {fileID: 8142447395077193768}
-  rsDifficulty: 0
+  difficulties:
+  - {fileID: 11400000, guid: 9ee469d520a6a264fba018b430dad138, type: 2}
+  - {fileID: 11400000, guid: 8703473ddffb71d4b958befaff965ded, type: 2}
+  - {fileID: 11400000, guid: ab54934b792d7704d813714b29bc3ffd, type: 2}
+  chosenDifficulty: 1
   transition: {fileID: 4017688165506006644}
-  loadStraw: {fileID: 0}
+  loadStraw: {fileID: 4057829253048289456}
+  warningShown: 0
 --- !u!1 &5641623831032624304
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,6 +407,7 @@ GameObject:
   - component: {fileID: 2655367677518298989}
   - component: {fileID: 51971490484226774}
   - component: {fileID: 9108316879917352455}
+  - component: {fileID: 629479497976417590}
   m_Layer: 0
   m_Name: MusicManager
   m_TagString: Untagged
@@ -555,6 +561,35 @@ MonoBehaviour:
     kvps:
     - Key: Title
       Value: {fileID: 8300000, guid: c8acd75f9ddfbfa4db3d02e693d87bc4, type: 3}
+    - Key: StageTheme
+      Value: {fileID: 8300000, guid: ae2aedf16ed730148b9e2a6c04813894, type: 3}
+    - Key: Pause
+      Value: {fileID: 8300000, guid: c8acd75f9ddfbfa4db3d02e693d87bc4, type: 3}
+--- !u!169 &629479497976417590
+AudioLowPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7071651601480462285}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_LowpassResonanceQ: 1
+  lowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &8626481251382896916
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,7 +660,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -791,6 +826,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671468834630261756, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780271754475788071, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780271754475788071, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780271754475788071, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4673470291212625077, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4673470291212625077, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6877003459232925598, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}

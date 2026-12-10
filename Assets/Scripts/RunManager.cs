@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.Events;
 
 public class RunManager : MonoBehaviour
@@ -12,6 +13,10 @@ public class RunManager : MonoBehaviour
     public GameObject FrootHolder;
     public FrootPool pool;
     public Transform stage;
+    public CanvasGroup countdown;
+
+    public Sprite[] countdownNumber;
+    public Sprite[] countdownHooch;
 
     public int level()
     {
@@ -139,9 +144,6 @@ public class RunManager : MonoBehaviour
         squarshMaxTime = squarshTime;
         favor = 100;
 
-        GenerateQuota();
-        PlayerHUD.instance.PopulateQuotaList(); //display our quota!
-
         StartCoroutine(Intro());
     }
 
@@ -176,13 +178,67 @@ public class RunManager : MonoBehaviour
 
     private IEnumerator Intro()
     {
-        yield return new WaitForSecondsRealtime(.4f);
-        yield return new WaitForSecondsRealtime(.4f);
-        yield return new WaitForSecondsRealtime(.4f);
-        yield return new WaitForSecondsRealtime(.4f);
+        RectTransform num = countdown.transform.GetChild(0).GetComponent<RectTransform>();
+        RectTransform hooch = countdown.transform.GetChild(1).GetComponent<RectTransform>();
+        RectTransform panel = countdown.GetComponent<RectTransform>();
+
+        num.gameObject.SetActive(false);
+        hooch.gameObject.SetActive(false);
+
+        float fadeIn = 0;
+        float beat = .35f;
+        while (fadeIn < 1f) 
+        {
+            fadeIn += Time.unscaledDeltaTime;
+            countdown.alpha = fadeIn;
+
+            yield return null;
+        }
+        countdown.alpha = 1;
+
+        MusicManager.PlayMusic("StageTheme");
+        num.gameObject.SetActive(true);
+        hooch.gameObject.SetActive(true);
+        Vector3 hoochSpot = hooch.anchoredPosition;
+
+        for (int i = 0; i < 4; i++)
+        {
+            num.anchoredPosition = new Vector3(0, -15, 0);
+            hooch.anchoredPosition = (hoochSpot + new Vector3(0, -15, 0));
+            panel.localScale *= 1.05f;
+
+            num.GetComponent<Image>().sprite = countdownNumber[i];
+            hooch.GetComponent<Image>().sprite = ((i == 3) ? countdownHooch[1] : countdownHooch[0]);
+
+            fadeIn = 0;
+            while (fadeIn < beat)
+            {
+                fadeIn += Time.unscaledDeltaTime;
+                float flow = PlayerHUD.instance.outCurve.Evaluate(Mathf.Clamp01(fadeIn / beat));
+
+                num.anchoredPosition = Vector3.Lerp(num.anchoredPosition, Vector3.zero, flow);
+                hooch.anchoredPosition = Vector3.Lerp(hooch.anchoredPosition, hoochSpot, flow);
+                panel.localScale = Vector3.Lerp(panel.localScale, Vector3.one, flow);
+
+                yield return null;
+            }
+        }
 
         state = GameState.PLAYING;
-        yield break;
+
+        GenerateQuota();
+        PlayerHUD.instance.PopulateQuotaList(); //display our quota!
+
+        fadeIn = 0;
+        beat = .2f;
+        while (fadeIn < beat)
+        {
+            fadeIn += Time.unscaledDeltaTime;
+            countdown.alpha = Mathf.Lerp(1, 0, fadeIn / beat);
+
+            yield return null;
+        }
+        GameManager.instance.ToggleGroup(countdown, false);
     }
 
     private IEnumerator SQUARSH()
@@ -226,7 +282,7 @@ public class RunManager : MonoBehaviour
         GenerateQuota();
         PlayerHUD.instance.PopulateQuotaList();
 
-        squarshTime = quota.Count * 5; //5 seconds per froot sounds fair, right??
+        squarshTime = (quota.Count * 6) * GameManager.instance.difficulty().quotaTimeMult;
         squarshMaxTime = squarshTime;
     }
 

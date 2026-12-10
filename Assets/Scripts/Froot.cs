@@ -10,19 +10,35 @@ public class Froot : MonoBehaviour
     public Collider2D col => GetComponent<Collider2D>();
     public AudioSource source => GetComponent<AudioSource>();
     public TrailRenderer trail => GetComponent<TrailRenderer>();
+    public Joint2D joint => GetComponent<Joint2D>();
+    public Flasher flasher => GetComponent<Flasher>();
+    public BombegranateGenes bomb => GetComponent<BombegranateGenes>();
     public Transform visuals => transform.GetChild(0);
     public ParticleSystem squarshFarticles, boxedFarticles, grabFarticles, preSquarshFarticles, spoilFarticles;
+    public LineRenderer traject;
+    public bool splashZoned;
 
     AudioClip[] grabSFX;
     public AudioClip doinkSFX, boxedSFX, spoilSFX;
     Sprite[] myFaces; //I definitely could've just had one sprite for all the faces and just use a shader to cycle thru them, but I'm on a fuckin' time constraint here man
 
     float wobbleBaby;
-    List<Material> myParts = new List<Material>();
 
     private Coroutine flashCoroutine;
 
     public bool isVisible() { return visuals.gameObject.activeSelf; }
+    public bool isStemmed()
+    {
+        if (transform.parent)
+        {
+            if (transform.parent.GetComponent<FrootHolder>())
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    public void Flash(float dur, Color col = default(Color)) { flasher.Flash(dur, col); }
 
     public void Init(FrootData ourEntireIdentity)
     {
@@ -54,15 +70,15 @@ public class Froot : MonoBehaviour
         gameObject.layer = 0;
         gameObject.SetActive(true);
         transform.eulerAngles = new Vector3(0, 0, 0);
+        joint.enabled = false;
 
-        if (myParts.Count == 0)
+        if (flasher.parts.Count == 0)
         {
-            myParts.Add(head.material);
-            myParts.Add(hand1.material);
-            myParts.Add(hand2.material);
-            myParts.Add(face.material);
+            flasher.parts.Add(head.material);
+            flasher.parts.Add(hand1.material);
+            flasher.parts.Add(hand2.material);
+            flasher.parts.Add(face.material);
         }
-        Flash(0);
     }
 
     public void SetFace(int whichOneDude)
@@ -70,7 +86,7 @@ public class Froot : MonoBehaviour
         face.sprite = myFaces[whichOneDude];
     }
 
-    public void Boink()
+    public void RandomLaunch()
     {
         rb.AddForce(new Vector2(Random.Range(-1f, 1f), 2f), ForceMode2D.Impulse);
         rb.angularVelocity = Random.Range(-8f, 8f);
@@ -83,13 +99,22 @@ public class Froot : MonoBehaviour
 
     void FixedUpdate()
     {
-        wobbleBaby += Time.unscaledDeltaTime * 2f;
+        wobbleBaby += Time.unscaledDeltaTime * ((data.ID == 5) ? 16f : 2f); //if we're a bomb, we're gonna be wigglin' like crazy
 
         Vector3 wobbleHead = new Vector3(-Mathf.Sin(wobbleBaby) / 100, Mathf.Sin(wobbleBaby) / 100, 0);
         head.transform.localScale = Vector3.Lerp(head.transform.localScale + wobbleHead, Vector3.one, 4 * Time.deltaTime);
         face.transform.localPosition = new Vector3(Mathf.Sin(wobbleBaby * 1.2f) * .015f, Mathf.Sin(wobbleBaby) * .015f, 0);
 
         if (transform.position.y <= -11 && rb.simulated) { Spoil(); }
+        traject.startColor = Color.Lerp(traject.startColor, splashZoned ? Color.white : Color.clear, 15 * Time.deltaTime);
+        traject.endColor = Color.Lerp(traject.endColor, splashZoned ? Color.white : Color.clear, 15 * Time.deltaTime);
+    }
+
+    public void Shoot(Vector2 spot)
+    {
+        Pluck();
+        Flash(0.4f);
+        rb.AddForce((rb.position - spot).normalized * 8, ForceMode2D.Impulse);
     }
 
     void Spoil()
@@ -109,7 +134,6 @@ public class Froot : MonoBehaviour
     public void Bounce()
     {
         head.transform.localScale = new Vector3(1.25f, 1.25f, 1.25f);
-        Flash(.2f);
     }
 
     public void Boxed()
@@ -119,6 +143,7 @@ public class Froot : MonoBehaviour
         boxedFarticles.Play();
         source.PlayOneShot(boxedSFX);
         trail.enabled = false;
+        Flash(0.6f);
     }
 
     public void Unboxed()
@@ -131,15 +156,17 @@ public class Froot : MonoBehaviour
     {
         Bounce();
         SetFace(1);
+        Flash(0.1f);
         preSquarshFarticles.Play();
     }
 
-    public void SquarshMe()
+    public void SquarshMe(bool shake = true)
     {
         squarshFarticles.Play();
-        CameraManager.instance.shake += .1f;
+        if (shake) CameraManager.instance.shake += .1f;
 
         //transform.setParent(null);
+        TheBox.instance.RemoveFromBatch(this);
         visuals.gameObject.SetActive(false);
         rb.simulated = false;
         gameObject.layer = 0;
@@ -147,7 +174,7 @@ public class Froot : MonoBehaviour
         StartCoroutine(Return(2f));
     }
 
-    IEnumerator Return(float wait)
+    public IEnumerator Return(float wait)
     {
         trail.enabled = false;
         yield return new WaitForSeconds(.1f);
@@ -160,20 +187,18 @@ public class Froot : MonoBehaviour
 
     void Pluck()
     {
-        if (transform.parent)
-        {
-            if (transform.parent.GetComponent<FrootHolder>())
-            {
-                transform.parent.GetComponent<FrootHolder>().Pluck();
+        if (!isStemmed()) return;
 
-                transform.SetParent(null);
-                col.isTrigger = false;
-                rb.gravityScale = 1;
-                grabFarticles.Play();
-                Boink();
-                Bounce();
-            }
-        }
+        transform.parent.GetComponent<FrootHolder>().Pluck();
+
+        transform.SetParent(null);
+        col.isTrigger = false;
+        rb.gravityScale = 1;
+        grabFarticles.Play();
+        RandomLaunch();
+        Bounce();
+
+        if (data.ID == 5) { bomb.BringTheBoom(); }   //bomb check babyyy
     }
 
     void OnCollisionEnter2D(Collision2D col)
@@ -183,50 +208,25 @@ public class Froot : MonoBehaviour
             source.pitch = Random.Range(.95f, 1.05f);
             source.PlayOneShot(doinkSFX);
         }
-    }
 
-    void OnMouseDrag()
-    {
-        Pluck();
-
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
-
-        Vector2 direction = playa - rb.position;
-        Vector2 force = direction * 45;
-        force -= rb.velocity * 5;
-        rb.AddForce(force);
-    }
-
-    void OnMouseUp()
-    {
-        Boink();
-        Bounce();
-    }
-
-    void Flash(float dur)
-    {
-        flashCoroutine = StartCoroutine(FlashC(dur));
-    }
-
-    IEnumerator FlashC(float dur)
-    {
-        float elapzed = 0;
-
-        while (elapzed < dur)
+        if (col.gameObject.layer == LayerMask.NameToLayer("Boxed"))
         {
-            elapzed += Time.deltaTime;
-            float inf = Mathf.Lerp(1, 0, elapzed / dur);
-
-            foreach (Material matty in myParts)
-            {
-                matty.SetFloat("_FlashStrength", inf);
-            }
-            yield return null;
+            if (TheBox.instance.batch.Contains(this)) return;
+            TheBox.instance.AddToBatch(this);
+            joint.connectedBody = col.gameObject.GetComponent<Rigidbody2D>();
+            joint.enabled = true;
         }
+    }
 
-        foreach (Material matty in myParts)
-        {
-            matty.SetFloat("_FlashStrength", 0);
-        }
+    public void UpdateTrajectoryLine(Vector3 origin, bool windowsG)
+    {
+        traject.SetPosition(0, transform.localPosition);
+        //traject.SetPosition(1, Vector3.ClampMagnitude(((transform.position - origin) + transform.position), 2));
+        //traject.SetPosition(1, transform.localPosition - origin) + transform.position));
+
+        //traject.SetPosition(0, transform.localPosition + transform.position);
+        traject.SetPosition(1, (transform.position - origin));
+
+        //splashZoned = windowsG;
     }
 }

@@ -24,13 +24,13 @@ public class CameraManager : MonoBehaviour
 
     void Update()
     {
-        goal += Input.mouseScrollDelta.y;
+        if ((RunManager.instance?.state == RunManager.GameState.PLAYING) && (Time.timeScale != 0)) goal += Input.mouseScrollDelta.y;
     }
 
     void FixedUpdate()
     {
-        shake = Mathf.Lerp(shake, 0, 3 * Time.deltaTime);
-        if (Mathf.Abs(shake) < .1f) shake = 0;
+        shake = Mathf.Lerp(shake, 0, 5 * Time.deltaTime);
+        //if (Mathf.Abs(shake) < .1f) shake = 0;
         shake *= PlayerPrefs.GetInt("ScreenShake", 1);
 
         Vector3 vectorShake = new Vector3(Random.Range(shake, -shake), Random.Range(shake, -shake), Random.Range(shake, -shake));
@@ -38,6 +38,6 @@ public class CameraManager : MonoBehaviour
         goal = Mathf.Clamp(goal, -6, 1);
         transform.position = Vector3.Lerp(transform.position, new Vector3(0, goal, -10), 5 * Time.deltaTime) + vectorShake;
 
-        //cam.orthographicSize = 5 - (shake * 1.5f);  //annoying little camera zoom 
+        cam.orthographicSize = 5 - (shake * 2.5f);  //annoying little camera zoom 
     }
 }

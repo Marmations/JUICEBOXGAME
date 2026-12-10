@@ -33,17 +33,20 @@ public class UIKnob : MonoBehaviour, ISelectHandler, IPointerEnterHandler, IPoin
                 if (realFill == 90)
                 {
                     realFill = 45;
-                    valChanged.Invoke(3);
+                    GameManager.instance.chosenDifficulty = 2;
+                    //valChanged.Invoke(3);
                 }
                 else if (realFill == 45)
                 {
                     realFill = 135;
-                    valChanged.Invoke(1);
+                    GameManager.instance.chosenDifficulty = 0;
+                    //valChanged.Invoke(1);
                 }
                 else if (realFill == 135)
                 {
                     realFill = 90;
-                    valChanged.Invoke(2);
+                    GameManager.instance.chosenDifficulty = 1;
+                    //valChanged.Invoke(2);
                 }
                 MusicManager.Play("toggleYesUI", MusicManager.MixerTarget.UI);
             }

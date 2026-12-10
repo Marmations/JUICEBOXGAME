@@ -5,7 +5,7 @@ public class ScrollingImage : MonoBehaviour
 {
     private RawImage image => GetComponent<RawImage>();
     public float x, y;
-    bool moveWhenFrozen;
+    public bool moveWhenFrozen;
 
     void Update()
     {
