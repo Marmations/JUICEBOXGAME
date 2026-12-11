@@ -8,12 +8,12 @@ public class PlayerHUD : MonoBehaviour
 {
     public static PlayerHUD instance { get; private set; }
 
-    public TMP_Text squarshCountdown, scoreText, scoreChange;
-    public Image squarshBar, favorBar;
+    public TMP_Text squarshCountdown, scoreText, scoreChange, shopQuotaText, shopQuotaMaxText, shopQuotaChange;
+    public Image squarshBar, favorBar, shopBar;
     public GameObject quotaFroot;
     public Transform quotaFrootList;
-    public RectTransform scoreChangeTransform;
-    public Color favorColor, squarshColor, squarshConfirmColor;
+    RectTransform scoreChangeTransform, shopQuotaChangeTransform;
+    public Color favorColor, squarshColor, squarshConfirmColor, shopColor;
 
     float lerpScore = 0;
 
@@ -32,6 +32,7 @@ public class PlayerHUD : MonoBehaviour
         //DontDestroyOnLoad(gameObject);
 
         scoreChangeTransform = scoreChange.GetComponent<RectTransform>();
+        shopQuotaChangeTransform = shopQuotaChange.GetComponent<RectTransform>();
 
         for (int i = 0; i < RunManager.instance.pool.flavors.Length; i++)
         {
@@ -56,6 +57,19 @@ public class PlayerHUD : MonoBehaviour
         {
             favorBar.color = Color.white;
         });
+
+        RunManager.instance.shopQuotaUpdated.AddListener((brah) =>
+        {
+            shopBar.color = Color.white;
+
+            shopQuotaText.text = RunManager.instance.shopQuota.ToString();
+            shopQuotaMaxText.text = RunManager.instance.shopQuotaMax.ToString();
+            shopQuotaChange.text = "+" + brah.ToString();
+
+            shopQuotaChangeTransform.anchoredPosition = new Vector3(-25, -38, 0);
+            shopQuotaChange.GetComponent<CanvasGroup>().alpha = 1;
+            StartCoroutine(FadeText(true, shopQuotaChange.GetComponent<CanvasGroup>(), 1f));
+        });
     }
 
     void Update()
@@ -69,11 +83,14 @@ public class PlayerHUD : MonoBehaviour
         lerpScore = Mathf.Lerp(lerpScore, RunManager.instance.score, Time.deltaTime * lerpSpeed);
         scoreText.text = Mathf.RoundToInt(lerpScore).ToString();
 
+        shopBar.fillAmount = Mathf.Lerp(shopBar.fillAmount, RunManager.instance.shopQuota / RunManager.instance.shopQuotaMax, Time.deltaTime * lerpSpeed);
+
         if (RunManager.instance?.state == RunManager.GameState.PLAYING)
         {
             favorBar.color = Color.Lerp(favorBar.color, favorColor, Time.deltaTime * lerpSpeed);
             squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
             scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
+            shopQuotaChangeTransform.anchoredPosition = Vector3.Lerp(shopQuotaChangeTransform.anchoredPosition, new Vector3(-25, -5, 0), Time.deltaTime * lerpSpeed);
         }
     }
 

@@ -71,6 +71,7 @@ public class Froot : MonoBehaviour
         gameObject.SetActive(true);
         transform.eulerAngles = new Vector3(0, 0, 0);
         joint.enabled = false;
+        bomb.Reset();
 
         if (flasher.parts.Count == 0)
         {
@@ -78,6 +79,7 @@ public class Froot : MonoBehaviour
             flasher.parts.Add(hand1.material);
             flasher.parts.Add(hand2.material);
             flasher.parts.Add(face.material);
+            flasher.parts.Add(bomb.blastZone.material);
         }
     }
 
@@ -99,7 +101,7 @@ public class Froot : MonoBehaviour
 
     void FixedUpdate()
     {
-        wobbleBaby += Time.unscaledDeltaTime * ((data.ID == 5) ? 16f : 2f); //if we're a bomb, we're gonna be wigglin' like crazy
+        wobbleBaby += Time.unscaledDeltaTime * ((data.ID == 5) ? 32f : 2f); //if we're a bomb, we're gonna be wigglin' like crazy
 
         Vector3 wobbleHead = new Vector3(-Mathf.Sin(wobbleBaby) / 100, Mathf.Sin(wobbleBaby) / 100, 0);
         head.transform.localScale = Vector3.Lerp(head.transform.localScale + wobbleHead, Vector3.one, 4 * Time.deltaTime);
@@ -155,18 +157,19 @@ public class Froot : MonoBehaviour
     public void PreSquarshMe()
     {
         Bounce();
-        SetFace(1);
         Flash(0.1f);
         preSquarshFarticles.Play();
     }
 
-    public void SquarshMe(bool shake = true)
+    public void SquarshMe(bool shake = true, bool removeFromBatch = false)
     {
+        if (!isVisible()) return;
+        if (data.ID == 5) bomb.ASplode();
         squarshFarticles.Play();
         if (shake) CameraManager.instance.shake += .1f;
 
-        //transform.setParent(null);
-        TheBox.instance.RemoveFromBatch(this);
+        transform.SetParent(null);
+        if (removeFromBatch) TheBox.instance.RemoveFromBatch(this);
         visuals.gameObject.SetActive(false);
         rb.simulated = false;
         gameObject.layer = 0;
@@ -177,6 +180,8 @@ public class Froot : MonoBehaviour
     public IEnumerator Return(float wait)
     {
         trail.enabled = false;
+        visuals.gameObject.SetActive(false);
+
         yield return new WaitForSeconds(.1f);
         transform.position += new Vector3(0, 999, 0); //lazy much?
         yield return new WaitForSeconds(wait);

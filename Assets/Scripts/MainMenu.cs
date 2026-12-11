@@ -10,7 +10,7 @@ public class MainMenu : MonoBehaviour
 
     public RawImage bubbleBorder, bubbleBG1, bubbleBG2;
 
-    public RectTransform splashTextTrans, titleTrans, optionsTrans, creditsContent;
+    public RectTransform splashTextTrans, titleTrans, optionsTrans, creditsContent, juicehead;
     public TMP_Text splashText;
     public string[] randomBullshitGo;
 
@@ -18,6 +18,8 @@ public class MainMenu : MonoBehaviour
 
     float creditsProg;
     bool rollCredits;   //fuck yeah, no coroutine
+
+    public Sprite[] juiceheadSprites;
 
     void Start()
     {
@@ -55,14 +57,28 @@ public class MainMenu : MonoBehaviour
             creditsProg += Time.deltaTime * (Input.GetMouseButton(0) ? 8 : 4);
             creditsContent.anchoredPosition = new Vector3(0, 0, 0);
         }
-    }                           
+
+        juicehead.anchoredPosition = Vector3.Lerp(juicehead.anchoredPosition, new Vector3(-240, 14 + (Mathf.Sin(floaty) * 20), 0), Time.deltaTime * 5);
+
+        if (GameManager.instance.chosenDifficulty == 2)
+        {
+            int which = (Mathf.RoundToInt(Time.unscaledTime * 16) % 2) + 2;
+            juicehead.GetComponent<Image>().sprite = juiceheadSprites[which];
+        }
+    }           
+    
+    public void LiveJuiceheadReaction(int what)
+    {
+        juicehead.GetComponent<Image>().sprite = juiceheadSprites[what];
+        juicehead.anchoredPosition += new Vector2(16, 0);
+    }
 
     public void Play() 
     {
         GameManager.instance.ToggleGroup(mainGroup, false);
         GameManager.instance.ToggleGroup(runGroup, true);
 
-        //slide juice down!
+        juicehead.anchoredPosition += new Vector2(0, 400);
     }
     public void StartRun()
     {

@@ -565,6 +565,8 @@ MonoBehaviour:
       Value: {fileID: 8300000, guid: ae2aedf16ed730148b9e2a6c04813894, type: 3}
     - Key: Pause
       Value: {fileID: 8300000, guid: c8acd75f9ddfbfa4db3d02e693d87bc4, type: 3}
+    - Key: GameOver
+      Value: {fileID: 8300000, guid: 856a1fab2de7a7343aa351555267ded5, type: 3}
 --- !u!169 &629479497976417590
 AudioLowPassFilter:
   m_ObjectHideFlags: 0

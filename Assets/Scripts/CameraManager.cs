@@ -11,6 +11,8 @@ public class CameraManager : MonoBehaviour
     public float shake = 0;
     float vel;
 
+    public UnityEngine.Rendering.Volume panicVolume;
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -25,6 +27,7 @@ public class CameraManager : MonoBehaviour
     void Update()
     {
         if ((RunManager.instance?.state == RunManager.GameState.PLAYING) && (Time.timeScale != 0)) goal += Input.mouseScrollDelta.y;
+        panicVolume.weight = Mathf.Lerp(1, 0, RunManager.instance.favor / 100);
     }
 
     void FixedUpdate()

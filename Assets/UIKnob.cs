@@ -18,6 +18,7 @@ public class UIKnob : MonoBehaviour, ISelectHandler, IPointerEnterHandler, IPoin
 
     void Start()
     {
+        GameManager.instance.chosenDifficulty = 1;
         valChanged.Invoke(1);
     }
 
@@ -34,20 +35,18 @@ public class UIKnob : MonoBehaviour, ISelectHandler, IPointerEnterHandler, IPoin
                 {
                     realFill = 45;
                     GameManager.instance.chosenDifficulty = 2;
-                    //valChanged.Invoke(3);
                 }
                 else if (realFill == 45)
                 {
                     realFill = 135;
                     GameManager.instance.chosenDifficulty = 0;
-                    //valChanged.Invoke(1);
                 }
                 else if (realFill == 135)
                 {
                     realFill = 90;
                     GameManager.instance.chosenDifficulty = 1;
-                    //valChanged.Invoke(2);
                 }
+                valChanged.Invoke(GameManager.instance.chosenDifficulty);
                 MusicManager.Play("toggleYesUI", MusicManager.MixerTarget.UI);
             }
         }

@@ -107,6 +107,7 @@ public class TheBox : MonoBehaviour
 
     public void AddToBatch(Froot frufru)
     {
+        if (Time.timeScale == 0) { return; }
         if (batch.Contains(frufru)) return;
         if (!frufru.isVisible()) { return; }
 

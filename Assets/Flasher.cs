@@ -10,6 +10,7 @@ public class Flasher : MonoBehaviour
 
     public void Flash(float dur, Color col = default(Color))
     {
+        if (!gameObject.activeSelf) { return; }
         if (col == default(Color)) col = Color.white;
         flashCoroutine = StartCoroutine(FlashC(dur, col));
     }

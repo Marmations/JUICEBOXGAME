@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: 0
   quotaTimeMult: 0.8
-  bombChance: 1
+  bombChance: 0.3
+  bombBlastRadius: 6
+  favorDrain: 1.4
