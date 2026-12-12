@@ -33,7 +33,7 @@ public class FrootHolder : MonoBehaviour
 
     void FixedUpdate() //completely forgot the fuckin' difference but whatever man
     {
-        prog += Time.deltaTime * scrollSpeed;
+        prog += Time.deltaTime * (scrollSpeed * RunManager.instance.stemSpeed);
         float realX = 10 - (prog);
         float realY = (Mathf.Sin(prog) * .5f) + 3; //sliiiight offset
         transform.position = new Vector3(realX, realY, 0);

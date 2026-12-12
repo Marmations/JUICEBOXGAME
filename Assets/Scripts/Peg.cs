@@ -25,7 +25,7 @@ public class Peg : MonoBehaviour
 
     void FixedUpdate() 
     {
-        transform.position -= new Vector3(Time.deltaTime * scrollSpeed, 0, 0);
+        transform.position -= new Vector3(Time.deltaTime * (scrollSpeed * RunManager.instance.pegSpeed), 0, 0);
 
         if (transform.position.x <= -9.4f)
         {

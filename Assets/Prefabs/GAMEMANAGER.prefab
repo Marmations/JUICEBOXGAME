@@ -563,10 +563,10 @@ MonoBehaviour:
       Value: {fileID: 8300000, guid: c8acd75f9ddfbfa4db3d02e693d87bc4, type: 3}
     - Key: StageTheme
       Value: {fileID: 8300000, guid: ae2aedf16ed730148b9e2a6c04813894, type: 3}
-    - Key: Pause
-      Value: {fileID: 8300000, guid: c8acd75f9ddfbfa4db3d02e693d87bc4, type: 3}
     - Key: GameOver
       Value: {fileID: 8300000, guid: 856a1fab2de7a7343aa351555267ded5, type: 3}
+    - Key: Shop
+      Value: {fileID: 8300000, guid: a848c8b8288bf0f41be711531e9bffef, type: 3}
 --- !u!169 &629479497976417590
 AudioLowPassFilter:
   m_ObjectHideFlags: 0
@@ -828,6 +828,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 671468834630261756, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1989070784335587589, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3780271754475788071, guid: bf4e15020d503e143ad095a34012ddf0, type: 3}

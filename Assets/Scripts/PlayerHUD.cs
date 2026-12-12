@@ -9,18 +9,20 @@ public class PlayerHUD : MonoBehaviour
     public static PlayerHUD instance { get; private set; }
 
     public TMP_Text squarshCountdown, scoreText, scoreChange, shopQuotaText, shopQuotaMaxText, shopQuotaChange;
-    public Image squarshBar, favorBar, shopBar;
+    public Image squarshBar, favorBar, shopBar, activeBar, activeIcon;
     public GameObject quotaFroot;
     public Transform quotaFrootList;
     RectTransform scoreChangeTransform, shopQuotaChangeTransform;
     public Color favorColor, squarshColor, squarshConfirmColor, shopColor;
+    public Button pauseButton;
 
     float lerpScore = 0;
 
     public AnimationCurve outCurve;
+    public AnimationCurve inCurve;
 
     public CanvasGroup pauseMenu;
-
+    
     private void Start()
     {
         if (instance != null && instance != this)
@@ -91,6 +93,20 @@ public class PlayerHUD : MonoBehaviour
             squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
             scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
             shopQuotaChangeTransform.anchoredPosition = Vector3.Lerp(shopQuotaChangeTransform.anchoredPosition, new Vector3(-25, -5, 0), Time.deltaTime * lerpSpeed);
+        }
+
+        pauseButton.interactable = (RunManager.instance?.state == RunManager.GameState.PLAYING);
+
+        activeIcon.gameObject.SetActive(RunManager.instance.active);
+        if (RunManager.instance.active)
+        {
+            activeBar.fillAmount = (RunManager.instance.activeCooldown / RunManager.instance.active.cooldown); //okay well that's stupid
+            activeIcon.sprite = RunManager.instance.active.icon;
+        }
+        else
+        {
+            activeBar.fillAmount = 0;
+            activeIcon.sprite = null;
         }
     }
 

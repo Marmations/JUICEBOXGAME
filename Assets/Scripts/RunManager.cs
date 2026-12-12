@@ -67,6 +67,7 @@ public class RunManager : MonoBehaviour
         }
     }
     public List<int> quota = new List<int>();    //very original
+    float favorPressure;
 
     int r_shopQuota;
     public int shopQuota
@@ -88,6 +89,10 @@ public class RunManager : MonoBehaviour
     }
     public int shopQuotaMax;
 
+    public List<ItemData> passives = new List<ItemData>();
+    public ItemData active;
+    public float activeCooldown;
+
     public AudioSource source => GetComponent<AudioSource>();
     public AudioClip[] squarshSFX;
     public AudioClip preSquarshSFX;
@@ -95,6 +100,9 @@ public class RunManager : MonoBehaviour
     public UnityEvent quotaComplete;
     public UnityEvent<int> scoreUpdated;
     public UnityEvent<int> shopQuotaUpdated;
+
+    public float pegSpeed;
+    public float stemSpeed;
 
     void GenerateQuota()
     {
@@ -124,19 +132,8 @@ public class RunManager : MonoBehaviour
 
     int GetBonus(List<int> result)
     {
-        int verdict = 0;
-
-        for (int i = 0; i < pool.flavors.Length; i++) //for every fruit in the god damn game
-        {
-            List<int> quotaThis = quota.FindAll(q => q == i);
-            List<int> resultThis = result.FindAll(r => r == i);
-
-            int diff = resultThis.Count - quotaThis.Count; //difference between the quota and what the player brought influences the score
-            verdict += resultThis.Count;
-        }
-
-        //Debug.Log(verdict);
-        return verdict;
+        if (quota.Count >= result.Count) return 0;
+        return result.Count - quota.Count;
     }
 
     List<Froot> GetBonusFroots(List<Froot> result)
@@ -155,7 +152,7 @@ public class RunManager : MonoBehaviour
 
             for (int c = 0; c < quotaThis.Count; c++)
             {
-                if (quotaThis[c] == resultThis[c].data.ID) { resultThis.RemoveAt(c); }  // any extra froots shall be compiled....
+                if (quotaThis[c] == resultThis[c].data.ID) { resultThis.RemoveAt(c); } 
             }
 
             foreach(Froot winner in resultThis) winners.Add(winner);
@@ -195,15 +192,40 @@ public class RunManager : MonoBehaviour
         shopQuota = 0;
         shopQuotaMax = 10;
 
+        pegSpeed = 1;
+        stemSpeed = 1;
+
+        StartCoroutine(Intro());
+    }
+
+    public void NewRound()
+    {
+        Time.timeScale = 1;
+
+        state = GameState.INTRO;
+
+        squarshTime = 20;
+        squarshMaxTime = squarshTime;
+        favor = 100;
+        shopQuota = 0;
+        shopQuotaMax = shopQuotaMax + 2;
+
+        if (active) activeCooldown = active.cooldown;
+
         StartCoroutine(Intro());
     }
 
     void Update()
     {
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
-
-        RaycastHit2D hit = Physics2D.Raycast(playa, -Vector2.up, .1f);
-        //if (hit) Debug.Log(hit.collider.gameObject.name);
+        //Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        //RaycastHit2D hit = Physics2D.Raycast(playa, -Vector2.up, .1f);
+        if (active)
+        {
+            if (Input.GetMouseButtonDown(1) && activeCooldown >= active.cooldown)
+            {
+                UseActive();
+            }
+        }
     }
 
     void FixedUpdate()
@@ -211,6 +233,14 @@ public class RunManager : MonoBehaviour
         if (state == GameState.PLAYING)
         {
             squarshTime -= Time.deltaTime * 1;
+            if (active)
+            {
+                activeCooldown += Time.deltaTime * 1;
+                activeCooldown = Mathf.Clamp(activeCooldown, 0, active.cooldown);
+            }
+
+            favorPressure += Time.deltaTime * .01f;
+
             if (squarshTime <= 0)
             {
                 StartCoroutine(SQUARSH());
@@ -223,7 +253,7 @@ public class RunManager : MonoBehaviour
             }
             else
             {
-                favor -= GameManager.instance.difficulty().favorDrain * Time.deltaTime; 
+                favor -= (GameManager.instance.difficulty().favorDrain * favorPressure) * Time.deltaTime; 
             }
         }
     }
@@ -238,7 +268,7 @@ public class RunManager : MonoBehaviour
         hooch.gameObject.SetActive(false);
 
         float fadeIn = 0;
-        float beat = .35f;
+        float beat = .7f;
         while (fadeIn < 1f) 
         {
             fadeIn += Time.unscaledDeltaTime;
@@ -251,10 +281,11 @@ public class RunManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(beat);
 
         MusicManager.PlayMusic("StageTheme");
-        num.gameObject.SetActive(true);
+        //num.gameObject.SetActive(true);
         //hooch.gameObject.SetActive(true);
         Vector3 hoochSpot = hooch.anchoredPosition;
 
+        beat = .35f;
         for (int i = 0; i < 4; i++)
         {
             num.anchoredPosition = new Vector3(0, -15, 0);
@@ -279,6 +310,7 @@ public class RunManager : MonoBehaviour
         }
 
         state = GameState.PLAYING;
+        favorPressure = 1;
 
         GenerateQuota();
         PlayerHUD.instance.PopulateQuotaList(); //display our quota!
@@ -317,10 +349,7 @@ public class RunManager : MonoBehaviour
             shopQuota += GetBonus(batchInt);
             if (GetBonus(batchInt) > 0)
             {
-                foreach (Froot thingy in GetBonusFroots(TheBox.instance.batch))
-                {
-                    //Debug.Log(thingy.data.ID);
-                }
+                
             }
         }
         else
@@ -337,10 +366,15 @@ public class RunManager : MonoBehaviour
 
         source.pitch = 1;
         if (TheBox.instance.batch.Count > 0) source.PlayOneShot(squarshSFX[Random.Range(0, squarshSFX.Length)]);
-
-        Time.timeScale = 1;
         TheBox.instance.batch.Clear();
+        Time.timeScale = 1;
 
+        if (shopQuota == shopQuotaMax)
+        {
+            state = GameState.SHOPPING;
+            ShopManager.instance.BeginShop();
+            yield break;
+        }
 
         GenerateQuota();
         PlayerHUD.instance.PopulateQuotaList();
@@ -387,6 +421,38 @@ public class RunManager : MonoBehaviour
         GameManager.instance.SceneSwitch("MainMenu");
     }
 
+    void UseActive()
+    {
+        activeCooldown = 0;
+        //Debug.Log(active.ID);
+        switch (active.ID) 
+        {
+            case "CRUSH":
+                squarshTime = 0;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void ProcessPassive(ItemData passive)
+    {
+        if (passives.Contains(passive) && !passive.stackable) return;
+        if (!passives.Contains(passive)) passives.Add(passive);
+
+        switch (passive.ID)
+        {
+            case "FASTPEGS":
+                pegSpeed += .2f;
+                break;
+            case "FASTFRUIT":
+                stemSpeed += .2f;
+                break;
+            default:
+                break;
+        }
+    }
+
     private void SpawnPegs()    //we're just gonna consider y-level 1 to be the "top" of the stage
     {
         float gapBetweenPegz = 1.735f;
@@ -408,6 +474,7 @@ public class RunManager : MonoBehaviour
     {
         INTRO,
         PLAYING,
+        SHOPPING,
         DONE
     }
 }

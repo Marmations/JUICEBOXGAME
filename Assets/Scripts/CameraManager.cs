@@ -43,4 +43,23 @@ public class CameraManager : MonoBehaviour
 
         cam.orthographicSize = 5 - (shake * 2.5f);  //annoying little camera zoom 
     }
+
+    public Vector2 GetMouse(Vector2 limitsX = default(Vector2), Vector2 limitsY = default(Vector2))
+    {
+        if (limitsX == default(Vector2)) limitsX = new Vector2(float.NegativeInfinity, float.PositiveInfinity);
+        if (limitsY == default(Vector2)) limitsY = new Vector2(float.NegativeInfinity, float.PositiveInfinity);
+        Vector2 playa = cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+
+        Vector2 faux = new Vector2(
+            Mathf.Clamp(playa.x, limitsX.x, limitsX.y),
+            Mathf.Clamp(playa.y, limitsY.x, limitsY.y));
+        return playa;
+    }
+
+    public Vector2 GetMouseLimited()
+    {
+        Vector2 playa = cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        Vector2 faux = new Vector2(Mathf.Clamp(playa.x, -7.4f, 7.4f), Mathf.Clamp(playa.y, -11f, 4.7f));
+        return faux;
+    }
 }

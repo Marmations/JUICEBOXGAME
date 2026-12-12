@@ -28,7 +28,7 @@ public class GunBlast : MonoBehaviour
             }
         }
 
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        Vector2 playa = CameraManager.instance.GetMouseLimited();
         transform.position = Vector3.Lerp(transform.position, playa, 10 * Time.deltaTime);
         transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one, 8 * Time.deltaTime);
         transform.eulerAngles -= new Vector3(0, 0, 65) * Time.deltaTime;
@@ -36,7 +36,7 @@ public class GunBlast : MonoBehaviour
 
     void Blast()
     {
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        Vector2 playa = CameraManager.instance.GetMouseLimited();
 
         delay = 0;
         particles.Play();

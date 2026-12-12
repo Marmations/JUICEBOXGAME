@@ -35,10 +35,10 @@ public class TheBox : MonoBehaviour
 
     void Update()
     {
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
-
-        if (playa.x > -8 && playa.x < 7)
+        if (RunManager.instance?.state == RunManager.GameState.PLAYING && Time.timeScale != 0)
         {
+            Vector2 playa = CameraManager.instance.GetMouseLimited();
+
             Vector2 direction = playa - rb.position;
             Vector2 force = direction * 45;
             force -= rb.velocity * 5;
@@ -47,17 +47,17 @@ public class TheBox : MonoBehaviour
 
             float tiltyHead = -direction.x * headTilt;
             transform.eulerAngles = new Vector3(0, 0, tiltyHead);
+
+            transform.position = new Vector3(Mathf.Clamp(transform.position.x, -7.4f, 7.4f), yOffset + (Mathf.Sin(transform.position.x * 3) / 21), transform.position.z);
+
+            flinchDelay += Time.deltaTime;
+            face.sprite = (flinchDelay <= .5f) ? faces[2] : (RunManager.instance.favor <= 30) ? faces[1] : faces[0];
         }
-
-        transform.position = new Vector3(transform.position.x, yOffset + (Mathf.Sin(transform.position.x * 3) / 21), transform.position.z);
-
-        flinchDelay += Time.deltaTime;
-        face.sprite = (flinchDelay <= .5f) ? faces[2] : (RunManager.instance.favor <= 30) ? faces[1] : faces[0];
     }
 
     void OnMouseDragg()
     {
-        Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
+        Vector2 playa = CameraManager.instance.GetMouseLimited();
 
         //float dist = Vector3.Distance(transform.position, playa)
         Vector2 direction = playa - rb.position;
