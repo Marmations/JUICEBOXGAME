@@ -22,10 +22,12 @@ public class RunManager : MonoBehaviour
 
     [TextArea] public string[] deaths;
 
-    public int level()
-    {
-        return Mathf.RoundToInt(Mathf.Floor(score / 100)); //stage for every 100 score
-    }
+    public GunBlast blast;
+
+    public int level;
+    //{
+        //return Mathf.RoundToInt(Mathf.Floor(score / 100)); //stage for every 100 score
+    //}
 
     public float squarshTime;
     public float squarshMaxTime;
@@ -83,7 +85,7 @@ public class RunManager : MonoBehaviour
                 var daDiff = value - r_shopQuota;
 
                 r_shopQuota = goal;
-                shopQuotaUpdated?.Invoke(daDiff);
+                if (daDiff > 0) shopQuotaUpdated?.Invoke(daDiff);
             }
         }
     }
@@ -92,6 +94,12 @@ public class RunManager : MonoBehaviour
     public List<ItemData> passives = new List<ItemData>();
     public ItemData active;
     public float activeCooldown;
+    public List<string> passivesNAMES()
+    {
+        List<string> real = new List<string>();
+        foreach(ItemData pas in passives) { real.Add(pas.ID); }
+        return real;
+    }
 
     public AudioSource source => GetComponent<AudioSource>();
     public AudioClip[] squarshSFX;
@@ -104,14 +112,19 @@ public class RunManager : MonoBehaviour
     public float pegSpeed;
     public float stemSpeed;
 
+    public Ratshot ratFriend;
+
+    public List<FrootHolder> holders = new List<FrootHolder>();
+
     void GenerateQuota()
     {
         quota.Clear();
 
         for(int s = 0; s < pool.flavors.Length; s++)
         {
-            if (s <= level()) { for (int i = 0; i < Random.Range(1, 4); i++) { quota.Add(s); } } 
+            if (s <= level) { for (int i = 0; i < Random.Range(0, 4); i++) { quota.Add(s); } } 
         }
+        if (quota.Count == 0) { quota.Add(0); }
     }
 
     public bool VerifyQuota(List<int> result)
@@ -201,6 +214,7 @@ public class RunManager : MonoBehaviour
     public void NewRound()
     {
         Time.timeScale = 1;
+        level++;
 
         state = GameState.INTRO;
 
@@ -219,11 +233,14 @@ public class RunManager : MonoBehaviour
     {
         //Vector2 playa = CameraManager.instance.cam.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y));
         //RaycastHit2D hit = Physics2D.Raycast(playa, -Vector2.up, .1f);
-        if (active)
+        if (state == GameState.PLAYING)
         {
-            if (Input.GetMouseButtonDown(1) && activeCooldown >= active.cooldown)
+            if (active)
             {
-                UseActive();
+                if (Input.GetMouseButtonDown(1) && activeCooldown >= active.cooldown)
+                {
+                    UseActive();
+                }
             }
         }
     }
@@ -239,7 +256,12 @@ public class RunManager : MonoBehaviour
                 activeCooldown = Mathf.Clamp(activeCooldown, 0, active.cooldown);
             }
 
-            favorPressure += Time.deltaTime * .01f;
+            favorPressure += Time.deltaTime * .004f;
+
+            if (quota.Count <= 0)
+            {
+                squarshTime = 0;
+            }
 
             if (squarshTime <= 0)
             {
@@ -390,6 +412,7 @@ public class RunManager : MonoBehaviour
         {
             GameObject newHolder = Instantiate(FrootHolder);
             newHolder.transform.position = new Vector3(10, 2.5f, 0);
+            holders.Add(newHolder.GetComponent<FrootHolder>());
             bruh++;
 
             yield return new WaitForSeconds(1f);
@@ -403,6 +426,7 @@ public class RunManager : MonoBehaviour
 
         CanvasGroup text = gameover.transform.GetChild(0).GetComponent<CanvasGroup>();
         gameover.transform.GetChild(0).GetChild(1).GetChild(0).GetComponent<TMP_Text>().text = deaths[Random.Range(0, deaths.Length)];
+        gameover.transform.GetChild(0).GetChild(3).GetComponent<TMP_Text>().text = $"SCORE: {score}";
         GameManager.instance.ToggleGroup(gameover, true);
         MusicManager.PlayMusic("GameOver", false);
 
@@ -423,16 +447,33 @@ public class RunManager : MonoBehaviour
 
     void UseActive()
     {
-        activeCooldown = 0;
-        //Debug.Log(active.ID);
         switch (active.ID) 
         {
             case "CRUSH":
                 squarshTime = 0;
                 break;
+            case "DUPLICATE":
+                blast.ApplyThing(active.ID);
+                break;
+            case "CRANK":
+                blast.ApplyThing(active.ID);
+                break;
+            case "PAY2WIN":
+                if (quota.Count <= 1) { return; }
+                favor -= 6.7f;
+                quota.RemoveAt(Random.Range(0, quota.Count));
+                PlayerHUD.instance.PopulateQuotaList();
+                break;
+            case "HARVEST":
+                foreach(FrootHolder RELEASE in holders)
+                {
+                    RELEASE.RerollFroot();
+                }
+                break;
             default:
                 break;
         }
+        activeCooldown = 0;
     }
 
     public void ProcessPassive(ItemData passive)
@@ -447,6 +488,9 @@ public class RunManager : MonoBehaviour
                 break;
             case "FASTFRUIT":
                 stemSpeed += .2f;
+                break;
+            case "RATSHOT":
+                ratFriend.gameObject.SetActive(true);
                 break;
             default:
                 break;

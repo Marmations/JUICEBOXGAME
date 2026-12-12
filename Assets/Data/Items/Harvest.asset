@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: HARVEST
   displayName: Harvest
-  desc: All empty fruit stems regrow their fruit.
+  desc: All fruit stems regrow their fruit.
   icon: {fileID: 21300000, guid: 071fda5717fdeb443a7b8695e342c6db, type: 3}
   cooldown: 7
   stackable: 0

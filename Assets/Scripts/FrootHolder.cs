@@ -21,13 +21,20 @@ public class FrootHolder : MonoBehaviour
             GameObject baby = RunManager.instance.pool.getFroot(transform);
             baby.GetComponent<Froot>().col.isTrigger = true;
             baby.GetComponent<Froot>().rb.gravityScale = 0;
-            baby.GetComponent<Froot>().SetFace(0);
         }
         else
         {
             FrootPool pool = RunManager.instance.pool;
-            transform.GetChild(0).GetComponent<Froot>().Init(pool.flavors[Random.Range(0, pool.whichFroot())]);
-            transform.GetChild(0).GetComponent<Froot>().SetFace(0);
+            transform.GetChild(0).GetComponent<Froot>().Init(pool.flavors[pool.whichFrootFromQuota()]);
+        }
+    }
+
+    public void RerollFroot()
+    {
+        if (transform.childCount != 0)
+        {
+            FrootPool pool = RunManager.instance.pool;
+            transform.GetChild(0).GetComponent<Froot>().Init(pool.flavors[pool.whichFrootFromQuota()]);
         }
     }
 

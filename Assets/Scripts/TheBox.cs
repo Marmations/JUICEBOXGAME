@@ -78,6 +78,7 @@ public class TheBox : MonoBehaviour
         {
             Froot frufru = col.GetComponent<Froot>();
             if (!frufru.isVisible()) { return; }
+            if (frufru.transform.parent != null) { return; }
 
             //col.transform.SetParent(transform);
             AddToBatch(frufru);
@@ -85,6 +86,19 @@ public class TheBox : MonoBehaviour
             frufru.joint.enabled = true;
 
             PlayerHUD.instance.PopulateQuotaList();
+        }
+
+        if (col.gameObject.CompareTag("Ratshot"))
+        {
+            Ratshot rat = col.GetComponent<Ratshot>();
+            if (rat.transform.childCount == 0) { return; }
+
+            Froot frufru = rat.transform.GetChild(0).GetComponent<Froot>();
+            frufru.transform.SetParent(null);
+            frufru.col.isTrigger = false;
+            frufru.rb.gravityScale = 1;
+            AddToBatch(frufru);
+            frufru.transform.position = transform.position + (Vector3.up * 1);
         }
     }
 
@@ -110,6 +124,7 @@ public class TheBox : MonoBehaviour
         if (Time.timeScale == 0) { return; }
         if (batch.Contains(frufru)) return;
         if (!frufru.isVisible()) { return; }
+        if (frufru.transform.parent != null) { return; }
 
         frufru.gameObject.layer = LayerMask.NameToLayer("Boxed");  //I wanna stop this shit now.
         frufru.Boxed();

@@ -16,4 +16,4 @@ MonoBehaviour:
   quotaTimeMult: 0.8
   bombChance: 0.3
   bombBlastRadius: 6
-  favorDrain: 1.4
+  favorDrain: 1.2

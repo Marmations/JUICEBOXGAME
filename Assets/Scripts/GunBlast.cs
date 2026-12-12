@@ -11,6 +11,8 @@ public class GunBlast : MonoBehaviour
 
     public float delay;
 
+    List<string> things = new List<string>();
+
     void Update()
     {
         if ((RunManager.instance?.state == RunManager.GameState.PLAYING) && (Time.timeScale != 0))
@@ -53,6 +55,25 @@ public class GunBlast : MonoBehaviour
             if (uhOh.collider.gameObject.GetComponent<Froot>())
             {
                 uhOh.collider.gameObject.GetComponent<Froot>().Shoot(transform.position);
+                if (things.Contains("DUPLICATE"))
+                {
+                    FrootData well = RunManager.instance.pool.flavors[Random.Range(0, RunManager.instance.pool.whichFrootFromQuota())];
+
+                    GameObject newGuy = RunManager.instance.pool.getFroot(transform);
+                    newGuy.GetComponent<Froot>().rb.position = transform.position;
+                    newGuy.GetComponent<Froot>().Init(well);
+                    newGuy.GetComponent<Froot>().Shoot(transform.position);
+
+                    things.Remove("DUPLICATE");
+                }
+                if (things.Contains("CRANK"))
+                {
+                    FrootData well = RunManager.instance.pool.flavors[RunManager.instance.pool.whichFroot()];
+
+                    uhOh.collider.gameObject.GetComponent<Froot>().Init(well);
+
+                    things.Remove("CRANK");
+                }
             }
         }
     }
@@ -76,5 +97,10 @@ public class GunBlast : MonoBehaviour
             victims.Remove(frufru);
             frufru.UpdateTrajectoryLine(transform.localPosition, false);
         }
+    }
+
+    public void ApplyThing(string daThing)
+    {
+        if (!things.Contains(daThing)) things.Add(daThing);
     }
 }

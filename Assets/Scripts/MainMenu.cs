@@ -54,8 +54,8 @@ public class MainMenu : MonoBehaviour
 
         if (rollCredits)
         {
-            creditsProg += Time.deltaTime * (Input.GetMouseButton(0) ? 8 : 4);
-            creditsContent.anchoredPosition = new Vector3(0, 0, 0);
+            creditsProg += Time.deltaTime * (Input.GetMouseButton(0) ? 135 : 50);  //magic
+            creditsContent.anchoredPosition = new Vector3(0, -479 + creditsProg, 0);
         }
 
         juicehead.anchoredPosition = Vector3.Lerp(juicehead.anchoredPosition, new Vector3(-240, 14 + (Mathf.Sin(floaty) * 20), 0), Time.deltaTime * 5);
@@ -91,6 +91,7 @@ public class MainMenu : MonoBehaviour
     }
     public void Credits() 
     {
+        creditsContent.anchoredPosition = new Vector3(0, -479, 0);
         GameManager.instance.ToggleGroup(mainGroup, false);
         GameManager.instance.ToggleGroup(creditsGroup, true);
 

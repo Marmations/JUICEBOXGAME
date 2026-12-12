@@ -112,6 +112,11 @@ public class ShopManager : MonoBehaviour
             realShop.localScale = Vector3.Lerp(new Vector3(1.05f, 1.05f, 1.05f), Vector3.one, t);
             yield return null;
         }
+
+        foreach (Froot thingy in TheBox.instance.batch)
+        {
+            thingy.SquarshMe(false, true);
+        }
     }
 
     IEnumerator SlideOnOut()

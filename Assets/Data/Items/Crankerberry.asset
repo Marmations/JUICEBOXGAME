@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: CRANK
   displayName: Crankerberry
-  desc: Rerolls the next fruit you shoot.
+  desc: Reroll the next fruit you shoot.
   icon: {fileID: 21300000, guid: 6d207bfc862bb2c42abbb757ae118d57, type: 3}
   cooldown: 3
   stackable: 0

@@ -26,12 +26,15 @@ public class Froot : MonoBehaviour
 
     private Coroutine flashCoroutine;
 
+    float spoilImmunityTime;
+    bool spoilImmunityTriggered;
+
     public bool isVisible() { return visuals.gameObject.activeSelf; }
     public bool isStemmed()
     {
         if (transform.parent)
         {
-            if (transform.parent.GetComponent<FrootHolder>())
+            if (transform.parent.GetComponent<FrootHolder>() || transform.parent.GetComponent<Ratshot>())
             {
                 return true;
             }
@@ -56,7 +59,7 @@ public class Froot : MonoBehaviour
 
         if (transform.parent != null)
         {
-            if (transform.parent.GetComponent<SpriteRenderer>()) transform.parent.GetComponent<SpriteRenderer>().sprite = data.stemSprite;
+            if (transform.parent.GetComponent<SpriteRenderer>() && transform.parent.GetComponent<FrootHolder>()) transform.parent.GetComponent<SpriteRenderer>().sprite = data.stemSprite;
         }
 
         spoilFarticles.startColor = data.color;
@@ -81,6 +84,11 @@ public class Froot : MonoBehaviour
             flasher.parts.Add(face.material);
             flasher.parts.Add(bomb.blastZone.material);
         }
+
+        SetFace(0);
+
+        spoilImmunityTriggered = false;
+        spoilImmunityTime = 0;
     }
 
     public void SetFace(int whichOneDude)
@@ -101,13 +109,15 @@ public class Froot : MonoBehaviour
 
     void FixedUpdate()
     {
+        spoilImmunityTime -= Time.deltaTime;
+        
         wobbleBaby += Time.unscaledDeltaTime * ((data.ID == 5) ? 32f : 2f); //if we're a bomb, we're gonna be wigglin' like crazy
 
         Vector3 wobbleHead = new Vector3(-Mathf.Sin(wobbleBaby) / 100, Mathf.Sin(wobbleBaby) / 100, 0);
         head.transform.localScale = Vector3.Lerp(head.transform.localScale + wobbleHead, Vector3.one, 4 * Time.deltaTime);
         face.transform.localPosition = new Vector3(Mathf.Sin(wobbleBaby * 1.2f) * .015f, Mathf.Sin(wobbleBaby) * .015f, 0);
 
-        if (transform.position.y <= -11 && rb.simulated) { Spoil(); }
+        if (transform.position.y <= -11 && rb.simulated && spoilImmunityTime <= 0) { Spoil(); }
         traject.startColor = Color.Lerp(traject.startColor, splashZoned ? Color.white : Color.clear, 15 * Time.deltaTime);
         traject.endColor = Color.Lerp(traject.endColor, splashZoned ? Color.white : Color.clear, 15 * Time.deltaTime);
     }
@@ -121,6 +131,16 @@ public class Froot : MonoBehaviour
 
     void Spoil()
     {
+        if (RunManager.instance.passivesNAMES().Contains("CHANCE") && !spoilImmunityTriggered) 
+        {
+            spoilImmunityTriggered = true;
+            spoilImmunityTime = .5f;
+            rb.velocity = Vector2.zero;
+            rb.AddForce(Vector2.up * 9, ForceMode2D.Impulse);
+
+            return;
+        }
+
         RunManager.instance.favor -= 1.5f;
         //RunManager.instance.score -= 5;
 
@@ -194,7 +214,7 @@ public class Froot : MonoBehaviour
     {
         if (!isStemmed()) return;
 
-        transform.parent.GetComponent<FrootHolder>().Pluck();
+        if (transform.parent.GetComponent<FrootHolder>()) transform.parent.GetComponent<FrootHolder>().Pluck();
 
         transform.SetParent(null);
         col.isTrigger = false;

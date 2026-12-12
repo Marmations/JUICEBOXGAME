@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 752b532469f755f4b8e0ffba6ad96d0f, type: 3}
   m_Name: Pay2Win
   m_EditorClassIdentifier: 
-  ID: FASTVINE
+  ID: PAY2WIN
   displayName: Pay to Win
-  desc: Decreases one random fruit from the quota at the cost of some favor
+  desc: Decrease one random fruit from the quota at the cost of some favor.
   icon: {fileID: 21300000, guid: 80d97f82acc8ca24192ecb847489e828, type: 3}
-  cooldown: 2
+  cooldown: 9
   stackable: 0

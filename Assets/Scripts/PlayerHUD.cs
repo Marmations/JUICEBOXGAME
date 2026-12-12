@@ -64,8 +64,6 @@ public class PlayerHUD : MonoBehaviour
         {
             shopBar.color = Color.white;
 
-            shopQuotaText.text = RunManager.instance.shopQuota.ToString();
-            shopQuotaMaxText.text = RunManager.instance.shopQuotaMax.ToString();
             shopQuotaChange.text = "+" + brah.ToString();
 
             shopQuotaChangeTransform.anchoredPosition = new Vector3(-25, -38, 0);
@@ -91,9 +89,13 @@ public class PlayerHUD : MonoBehaviour
         {
             favorBar.color = Color.Lerp(favorBar.color, favorColor, Time.deltaTime * lerpSpeed);
             squarshBar.color = Color.Lerp(squarshBar.color, RunManager.instance.VerifyQuota(TheBox.instance.batchInt()) ? squarshConfirmColor : squarshColor, Time.deltaTime * lerpSpeed);
-            scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
-            shopQuotaChangeTransform.anchoredPosition = Vector3.Lerp(shopQuotaChangeTransform.anchoredPosition, new Vector3(-25, -5, 0), Time.deltaTime * lerpSpeed);
         }
+
+        scoreChangeTransform.anchoredPosition = Vector3.Lerp(scoreChangeTransform.anchoredPosition, new Vector3(230, -5.5f, 0), Time.deltaTime * lerpSpeed);
+        shopQuotaChangeTransform.anchoredPosition = Vector3.Lerp(shopQuotaChangeTransform.anchoredPosition, new Vector3(-25, -5, 0), Time.deltaTime * lerpSpeed);
+
+        shopQuotaText.text = RunManager.instance.shopQuota.ToString();
+        shopQuotaMaxText.text = RunManager.instance.shopQuotaMax.ToString();
 
         pauseButton.interactable = (RunManager.instance?.state == RunManager.GameState.PLAYING);
 

@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ID: DUPLICATE
   displayName: Stem Cells
-  desc: Clone whatever fruit you're currently holding, with a 30% chance for the
-    clone to be a bombegranate.
+  desc: Clone the next fruit you shoot, with a 30% chance for the clone to be a bombegranate.
   icon: {fileID: 21300000, guid: e67babaa91671d841b425c9f2afa2393, type: 3}
-  cooldown: 2
+  cooldown: 4
   stackable: 0

@@ -15,7 +15,16 @@ public class FrootPool : MonoBehaviour
     public GameObject farticlePrefab;
     private Queue<GameObject> farticlePool = new Queue<GameObject>();        //yeaaaah no thanks
 
-    public int whichFroot() { return (RunManager.instance.level() >= 2) ? Random.Range(0, flavors.Length) : Random.Range(0, 2); } // reaching lemon level = more pain and torture}
+    public int whichFroot() { return Random.Range(0, Mathf.Clamp(RunManager.instance.level + 2, 0, flavors.Length)); } //  more pain and torture
+    public int whichFrootFromQuota() 
+    {
+        List<int> welp = new List<int>();
+        foreach(int request in RunManager.instance.quota)
+        {
+            if (!welp.Contains(request)) { welp.Add(request); }
+        }
+        return welp[Random.Range(0, welp.Count)];
+    } 
     public GameObject getFroot(Transform parent = null, FrootData flavor = null)
     {
         if (Random.Range(0f, 1f) <= GameManager.instance.difficulty().bombChance) flavor = bombegranate; //YOU GOT THE DUD!!!!
